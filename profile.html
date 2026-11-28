@@ -710,23 +710,30 @@
         
         await initUserDocument();
         
-        document.getElementById('userName').innerText = currentUser.displayName || currentUser.email?.split('@')[0] || 'User';
-        document.getElementById('userEmail').innerText = currentUser.email;
-        document.getElementById('userAvatar').innerText = (currentUser.displayName?.charAt(0) || currentUser.email?.charAt(0) || 'U').toUpperCase();
-        document.getElementById('infoName').innerText = currentUser.displayName || 'Not set';
-        document.getElementById('infoEmail').innerText = currentUser.email;
-        document.getElementById('editName').value = currentUser.displayName || '';
-        
         const userDoc = await getDoc(doc(db, 'users', currentUser.uid));
+        const userData = userDoc.exists() ? userDoc.data() : {};
+        const displayName = currentUser.displayName || userData.name || currentUser.email?.split('@')[0] || 'User';
+        const emailAddress = currentUser.email || userData.email || '';
+        document.getElementById('userName').innerText = displayName;
+        document.getElementById('userEmail').innerText = emailAddress || 'Email not provided';
+        document.getElementById('userAvatar').innerText = (displayName.charAt(0) || 'U').toUpperCase();
+        document.getElementById('infoName').innerText = displayName;
+        document.getElementById('infoEmail').innerText = emailAddress || 'Not set';
+        document.getElementById('editName').value = displayName;
+
         if (userDoc.exists()) {
-            const userData = userDoc.data();
-            const phoneNumber = userData.phone || '';
+            const phoneNumber = userData.phone || currentUser.phoneNumber || '';
             document.getElementById('infoPhone').innerText = phoneNumber || 'Not set';
             document.getElementById('editPhone').value = phoneNumber;
             document.getElementById('infoSince').innerText = userData.createdAt ? new Date(userData.createdAt).toLocaleDateString() : new Date().toLocaleDateString();
+        } else if (currentUser.phoneNumber) {
+            document.getElementById('infoPhone').innerText = currentUser.phoneNumber;
+            document.getElementById('editPhone').value = currentUser.phoneNumber;
         }
         
-        if (currentUser.emailVerified) {
+        if (currentUser.phoneNumber && !currentUser.email) {
+            document.getElementById('emailVerified').innerHTML = '<span style="color: var(--success);"><i class="fas fa-check-circle"></i> Phone verified</span>';
+        } else if (currentUser.emailVerified) {
             document.getElementById('emailVerified').innerHTML = '<span style="color: var(--success);"><i class="fas fa-check-circle"></i> Verified</span>';
         } else {
             document.getElementById('emailVerified').innerHTML = '<span style="color: var(--warning);"><i class="fas fa-exclamation-triangle"></i> Not verified</span> <button class="btn-secondary" style="padding: 4px 12px; margin-left: 10px; font-size: 12px; width: auto;" onclick="verifyEmail()">Verify Now</button>';

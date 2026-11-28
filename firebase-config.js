@@ -6,6 +6,9 @@ import {
     signInWithEmailAndPassword, 
     createUserWithEmailAndPassword, 
     updateProfile, 
+    RecaptchaVerifier,
+    signInWithPhoneNumber,
+    getAdditionalUserInfo,
     onAuthStateChanged, 
     signOut,
     signInWithRedirect,
@@ -346,6 +349,9 @@ export {
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword,
     updateProfile,
+    RecaptchaVerifier,
+    signInWithPhoneNumber,
+    getAdditionalUserInfo,
     
     // User Management
     onAuthStateChanged,

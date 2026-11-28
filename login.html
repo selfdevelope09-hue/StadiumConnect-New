@@ -2,247 +2,597 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f8fe">
     <title>Login - StadiumConnect</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="ui-overhaul.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #fff;
+        body.auth-page {
+            display: grid;
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            padding: 32px;
+            place-items: center;
+            background: #f5f8fe !important;
         }
-
-        .container {
-            max-width: 400px;
-            width: 100%;
+        .auth-layout {
+            display: grid;
+            width: min(1120px, 100%);
+            min-height: 640px;
+            grid-template-columns: minmax(0, 1.05fr) minmax(420px, .95fr);
+            overflow: hidden;
+            border: 1px solid #e2eaf5;
+            border-radius: 26px;
             background: #fff;
-            border-radius: 24px;
-            padding: 32px 24px;
+            box-shadow: 0 24px 70px rgba(16, 43, 86, .12);
         }
-
-        .back-link {
-            margin-bottom: 24px;
-        }
-
-        .back-link a {
-            color: #ff7a1a;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        h2 {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: #1a1a1a;
-        }
-
-        .subtitle {
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 32px;
-        }
-
-        .social-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .social-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 14px;
-            border-radius: 12px;
-            font-weight: 500;
-            font-size: 15px;
-            cursor: pointer;
-            transition: 0.2s;
-            border: 1px solid #e0e0e0;
-            background: white;
-        }
-
-        .social-btn.google:hover {
-            background: #f8f8f8;
-        }
-
-        .divider {
-            text-align: center;
+        .auth-welcome {
             position: relative;
-            margin: 24px 0;
+            display: flex;
+            min-height: 640px;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            padding: clamp(30px, 5vw, 58px);
+            background:
+                linear-gradient(145deg, rgba(10, 34, 73, .88), rgba(13, 61, 129, .58)),
+                url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85") center / cover;
+            color: #fff;
         }
-
-        .divider::before,
-        .divider::after {
-            content: '';
+        .auth-welcome::after {
             position: absolute;
-            top: 50%;
-            width: calc(50% - 50px);
-            height: 1px;
-            background: #e0e0e0;
+            right: -120px;
+            bottom: -180px;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50%;
+            content: "";
+            box-shadow: 0 0 0 36px rgba(255,255,255,.04), 0 0 0 72px rgba(255,255,255,.035);
+            pointer-events: none;
         }
-
-        .divider::before { left: 0; }
-        .divider::after { right: 0; }
-
-        .divider span {
-            background: #fff;
-            padding: 0 16px;
-            color: #999;
-            font-size: 13px;
-        }
-
-        .input-group {
-            margin-bottom: 16px;
-        }
-
-        .input-group input {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid #e0e0e0;
-            border-radius: 12px;
-            font-size: 15px;
-            font-family: inherit;
-        }
-
-        .login-btn {
-            width: 100%;
-            background: #ff7a1a;
-            color: white;
-            border: none;
-            padding: 14px;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 8px;
-        }
-
-        .register-link {
-            text-align: center;
-            margin-top: 24px;
-            font-size: 14px;
-            color: #666;
-        }
-
-        .register-link a {
-            color: #ff7a1a;
+        .auth-brand {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            width: fit-content;
+            align-items: center;
+            gap: 11px;
+            color: #fff;
+            font-size: 19px;
+            font-weight: 850;
             text-decoration: none;
-            font-weight: 500;
         }
-
-        .message {
-            padding: 12px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            display: none;
-            font-size: 14px;
+        .auth-brand img { width: 42px; height: 42px; object-fit: contain; border-radius: 10px; background: #fff; }
+        .auth-welcome-copy { position: relative; z-index: 1; max-width: 470px; margin: auto 0; padding: 60px 0; }
+        .auth-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border: 1px solid rgba(255,255,255,.28);
+            border-radius: 999px;
+            background: rgba(255,255,255,.12);
+            font-size: 12px;
+            font-weight: 700;
         }
-
-        .message.error {
-            background: #ffe5e5;
-            color: #d32f2f;
-            display: block;
+        .auth-welcome h1 { margin: 20px 0 13px; color: #fff; font-size: clamp(34px, 4.3vw, 54px); line-height: 1.06; letter-spacing: -.045em; }
+        .auth-welcome-copy p { max-width: 430px; margin: 0; color: rgba(255,255,255,.85); font-size: 15px; line-height: 1.7; }
+        .auth-benefits { position: relative; z-index: 1; display: grid; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+        .auth-benefits li { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.94); font-size: 13px; font-weight: 650; }
+        .auth-benefits i { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: rgba(137, 199, 25, .2); color: #c8ef75; font-size: 11px; }
+        .auth-welcome-foot { position: relative; z-index: 1; color: rgba(255,255,255,.7); font-size: 11px; }
+        .auth-panel { display: flex; min-width: 0; flex-direction: column; justify-content: center; padding: clamp(28px, 4.5vw, 58px); }
+        .auth-back { align-self: flex-start; margin-bottom: 28px; color: #526882; font-size: 12px; font-weight: 700; text-decoration: none; }
+        .auth-back:hover { color: #1f63ff; }
+        .auth-panel h2 { margin: 0 0 8px; color: #102b56; font-size: 29px; line-height: 1.2; letter-spacing: -.035em; }
+        .auth-subtitle { margin: 0 0 24px; color: #687d99; font-size: 13px; line-height: 1.55; }
+        .auth-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 0 0 23px; }
+        .auth-step { display: flex; align-items: center; gap: 7px; color: #94a3b8; font-size: 10px; font-weight: 700; }
+        .auth-step span { display: grid; width: 23px; height: 23px; flex: 0 0 23px; place-items: center; border: 1px solid #dfe7f2; border-radius: 50%; background: #fff; font-size: 10px; }
+        .auth-step.is-active { color: #1745a4; }
+        .auth-step.is-active span { border-color: #1f63ff; background: #1f63ff; color: #fff; }
+        .auth-step.is-done { color: #16834b; }
+        .auth-step.is-done span { border-color: #bde8cf; background: #e9f8ef; color: #16834b; }
+        .auth-message { display: none; margin: 0 0 17px; padding: 11px 12px; border: 1px solid transparent; border-radius: 10px; font-size: 12px; line-height: 1.5; }
+        .auth-message.is-visible { display: block; }
+        .auth-message.is-error { border-color: #ffd1d5; background: #fff0f1; color: #a92c3b; }
+        .auth-message.is-info { border-color: #cfe0ff; background: #f0f5ff; color: #214b91; }
+        .auth-message.is-success { border-color: #c7ecd5; background: #effaf3; color: #17663b; }
+        .auth-step-panel[hidden] { display: none !important; }
+        .auth-field { margin: 0 0 15px; }
+        .auth-field label { display: block; margin: 0 0 7px; color: #304966; font-size: 11px; font-weight: 750; }
+        .auth-phone-field { display: flex; min-height: 49px; overflow: hidden; border: 1px solid #d9e3f0; border-radius: 11px; background: #fff; }
+        .auth-phone-code { display: inline-flex; align-items: center; gap: 7px; padding: 0 13px; border-right: 1px solid #e4ebf4; color: #304966; font-size: 13px; font-weight: 750; white-space: nowrap; }
+        .auth-phone-field input { width: 100%; min-width: 0; border: 0; outline: 0; padding: 0 13px; color: #102b56; font-size: 15px; letter-spacing: .04em; }
+        .auth-phone-field:focus-within { border-color: #83a9fa; box-shadow: 0 0 0 3px rgba(31,99,255,.12); }
+        .auth-text-input { width: 100%; min-height: 47px; padding: 0 13px; border: 1px solid #d9e3f0; border-radius: 10px; color: #102b56; font-size: 13px; }
+        .auth-text-input:focus { border-color: #83a9fa; outline: 3px solid rgba(31,99,255,.12); }
+        .auth-primary-btn, .auth-google-btn, .auth-secondary-btn {
+            display: inline-flex;
+            width: 100%;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .18s ease;
+        }
+        .auth-primary-btn { background: #1f63ff; color: #fff; box-shadow: 0 6px 15px rgba(31,99,255,.2); }
+        .auth-primary-btn:hover { background: #1745a4; transform: translateY(-1px); }
+        .auth-primary-btn:disabled, .auth-secondary-btn:disabled { opacity: .62; cursor: wait; transform: none; }
+        .auth-google-btn { border-color: #dfe7f2; background: #fff; color: #274364; }
+        .auth-google-btn:hover, .auth-secondary-btn:hover { background: #f5f8fe; }
+        .auth-secondary-btn { min-height: 40px; border-color: #dfe7f2; background: #fff; color: #38536f; font-size: 11px; }
+        .auth-otp-input { text-align: center; font-size: 22px; font-weight: 800; letter-spacing: .45em; }
+        .auth-otp-meta { display: flex; justify-content: space-between; gap: 12px; margin: -4px 0 17px; color: #71819a; font-size: 11px; }
+        .auth-link-button { padding: 0; border: 0; background: none; color: #1f63ff; font: inherit; font-weight: 750; cursor: pointer; }
+        .auth-phone-change { margin-top: 11px; text-align: center; }
+        .auth-phone-change button { padding: 0; border: 0; background: none; color: #637995; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .auth-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: #98a7ba; font-size: 10px; }
+        .auth-divider::before, .auth-divider::after { height: 1px; flex: 1; background: #e9eef5; content: ""; }
+        .auth-other-options { margin-top: 17px; border-top: 1px solid #edf1f7; padding-top: 14px; }
+        .auth-other-options summary { color: #536a85; font-size: 11px; font-weight: 750; cursor: pointer; }
+        .auth-email-form { display: grid; gap: 10px; margin-top: 13px; }
+        .auth-register-link { margin: 19px 0 0; color: #74859b; font-size: 11px; text-align: center; }
+        .auth-register-link a { color: #1f63ff; font-weight: 750; text-decoration: none; }
+        .auth-privacy-note { margin: 16px 0 0; color: #97a5b7; font-size: 10px; line-height: 1.5; text-align: center; }
+        #recaptcha-container { min-height: 0; }
+        .auth-loading { display: none; }
+        @media (max-width: 820px) {
+            body.auth-page { padding: 18px; }
+            .auth-layout { width: min(560px, 100%); min-height: 0; grid-template-columns: minmax(0, 1fr); }
+            .auth-welcome { min-height: 250px; padding: 24px 28px; }
+            .auth-welcome-copy { padding: 34px 0 15px; }
+            .auth-welcome h1 { margin: 13px 0 8px; font-size: 34px; }
+            .auth-welcome-copy p { font-size: 12px; }
+            .auth-benefits { grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 18px; }
+            .auth-benefits li { align-items: flex-start; gap: 6px; font-size: 10px; }
+            .auth-benefits i { width: 19px; height: 19px; flex: 0 0 19px; font-size: 9px; }
+            .auth-welcome-foot { display: none; }
+            .auth-panel { padding: 27px clamp(22px, 7vw, 42px) 32px; }
+            .auth-back { margin-bottom: 18px; }
+        }
+        @media (max-width: 420px) {
+            body.auth-page { padding: 0; background: #fff !important; }
+            .auth-layout { min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
+            .auth-welcome { min-height: 225px; padding: 21px 22px; }
+            .auth-brand { font-size: 16px; }
+            .auth-brand img { width: 35px; height: 35px; }
+            .auth-welcome h1 { font-size: 30px; }
+            .auth-panel { padding: 23px 22px 28px; }
+            .auth-step { gap: 4px; font-size: 9px; }
         }
     </style>
-    <script type="module">
-        import { auth, googleProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged } from './firebase-config.js';
+</head>
+<body class="auth-page">
+    <main class="auth-layout">
+        <aside class="auth-welcome">
+            <a class="auth-brand" href="home.html"><img src="web-logo.png" alt="StadiumConnect logo">StadiumConnect</a>
+            <div class="auth-welcome-copy">
+                <span class="auth-eyebrow"><i class="fas fa-sparkles"></i> Discover. Connect. Celebrate.</span>
+                <h1>Your event starts with the right people.</h1>
+                <p>Find trusted event vendors, compare services, and bring your celebration together in one place.</p>
+                <ul class="auth-benefits">
+                    <li><i class="fas fa-check"></i> Verified professionals</li>
+                    <li><i class="fas fa-check"></i> Easy event planning</li>
+                    <li><i class="fas fa-check"></i> Secure phone sign-in</li>
+                </ul>
+            </div>
+            <div class="auth-welcome-foot">© 2026 StadiumConnect · Your Need, Our Network</div>
+        </aside>
 
-        // Check if already logged in
+        <section class="auth-panel" aria-labelledby="loginTitle">
+            <a class="auth-back" href="home.html"><i class="fas fa-arrow-left"></i> Back to home</a>
+            <h2 id="loginTitle">Welcome to StadiumConnect</h2>
+            <p class="auth-subtitle" id="stepSubtitle">Sign in or create your account securely with a one-time code sent to your phone.</p>
+
+            <div class="auth-steps" aria-label="Sign-in progress">
+                <div class="auth-step is-active" data-step-indicator="phone"><span>1</span> Mobile</div>
+                <div class="auth-step" data-step-indicator="otp"><span>2</span> Verify OTP</div>
+                <div class="auth-step" data-step-indicator="profile"><span>3</span> Your details</div>
+            </div>
+            <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+
+            <section class="auth-step-panel" id="phoneStep">
+                <form id="phoneForm" novalidate>
+                    <div class="auth-field">
+                        <label for="phoneNumber">Mobile number</label>
+                        <div class="auth-phone-field">
+                            <span class="auth-phone-code"><span aria-hidden="true">🇮🇳</span> +91</span>
+                            <input id="phoneNumber" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number" aria-describedby="phoneHelp" required>
+                        </div>
+                        <small id="phoneHelp" class="auth-privacy-note" style="display:block;margin:7px 0 0;text-align:left">We’ll send a 6-digit verification code to this number.</small>
+                    </div>
+                    <button class="auth-primary-btn" id="sendOtpButton" type="submit">Send OTP <i class="fas fa-arrow-right"></i></button>
+                </form>
+
+                <div class="auth-divider"><span>or continue with</span></div>
+                <button class="auth-google-btn" id="googleLoginBtn" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Continue with Google
+                </button>
+                <details class="auth-other-options">
+                    <summary>Use email and password instead</summary>
+                    <form id="loginForm" class="auth-email-form">
+                        <input class="auth-text-input" type="email" id="email" autocomplete="email" placeholder="Email address" required>
+                        <input class="auth-text-input" type="password" id="password" autocomplete="current-password" placeholder="Password" required>
+                        <button class="auth-secondary-btn" type="submit">Sign in with email</button>
+                    </form>
+                </details>
+                <p class="auth-register-link">New to StadiumConnect? <a href="register.html">Create an account</a></p>
+                <p class="auth-privacy-note">By continuing, you agree to receive a one-time SMS verification code. Message and data rates may apply.</p>
+            </section>
+
+            <section class="auth-step-panel" id="otpStep" hidden>
+                <form id="otpForm" novalidate>
+                    <div class="auth-field">
+                        <label for="otpCode">6-digit verification code</label>
+                        <input class="auth-text-input auth-otp-input" id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" required>
+                    </div>
+                    <div class="auth-otp-meta"><span>Code sent to <strong id="sentToNumber"></strong></span><button class="auth-link-button" type="button" id="resendOtpButton" disabled>Resend in 30s</button></div>
+                    <button class="auth-primary-btn" id="verifyOtpButton" type="submit">Verify &amp; continue <i class="fas fa-arrow-right"></i></button>
+                    <div class="auth-phone-change"><button type="button" id="changePhoneButton">Use a different number</button></div>
+                </form>
+            </section>
+
+            <section class="auth-step-panel" id="profileStep" hidden>
+                <form id="profileForm" novalidate>
+                    <div class="auth-field">
+                        <label for="fullName">Your name</label>
+                        <input class="auth-text-input" id="fullName" type="text" autocomplete="name" maxlength="80" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="auth-field">
+                        <label for="profileEmail">Email address <span style="font-weight:500;color:#8191a6">(optional)</span></label>
+                        <input class="auth-text-input" id="profileEmail" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com">
+                    </div>
+                    <button class="auth-primary-btn" id="finishProfileButton" type="submit">Save and continue <i class="fas fa-arrow-right"></i></button>
+                    <p class="auth-privacy-note">Your phone number is verified. Email is only saved as a contact detail and is not verified for sign-in.</p>
+                </form>
+            </section>
+            <div id="recaptcha-container"></div>
+        </section>
+    </main>
+
+    <script type="module">
+        import {
+            auth, db, doc, getDoc, setDoc,
+            googleProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged,
+            RecaptchaVerifier, signInWithPhoneNumber, getAdditionalUserInfo, updateProfile
+        } from './firebase-config.js';
+
+        const homeUrl = 'home.html';
+        const message = document.getElementById('authMessage');
+        const phoneInput = document.getElementById('phoneNumber');
+        const phoneStep = document.getElementById('phoneStep');
+        const otpStep = document.getElementById('otpStep');
+        const profileStep = document.getElementById('profileStep');
+        let recaptchaVerifier = null;
+        let confirmationResult = null;
+        let pendingPhoneUser = null;
+        let pendingProfileData = {};
+        let currentPhone = '';
+        let phoneFlowActive = false;
+        let resendCountdown = null;
+
+        function showMessage(text, type = 'info') {
+            message.textContent = text;
+            message.className = `auth-message is-visible is-${type}`;
+        }
+
+        function clearMessage() {
+            message.textContent = '';
+            message.className = 'auth-message';
+        }
+
+        function setActiveStep(stepName) {
+            phoneStep.hidden = stepName !== 'phone';
+            otpStep.hidden = stepName !== 'otp';
+            profileStep.hidden = stepName !== 'profile';
+            document.querySelectorAll('[data-step-indicator]').forEach((indicator) => {
+                const names = ['phone', 'otp', 'profile'];
+                const index = names.indexOf(indicator.dataset.stepIndicator);
+                const activeIndex = names.indexOf(stepName);
+                indicator.classList.toggle('is-active', index === activeIndex);
+                indicator.classList.toggle('is-done', index < activeIndex);
+            });
+            document.getElementById('stepSubtitle').textContent = {
+                phone: 'Sign in or create your account securely with a one-time code sent to your phone.',
+                otp: 'Enter the one-time code we sent you to verify your mobile number.',
+                profile: 'Add your name to finish setting up your StadiumConnect account.'
+            }[stepName];
+            clearMessage();
+        }
+
+        function saveUserSession(user, name, email) {
+            localStorage.setItem('userLoggedIn', 'true');
+            localStorage.setItem('userId', user.uid);
+            localStorage.setItem('userName', name || user.displayName || user.phoneNumber || 'User');
+            if (email) localStorage.setItem('userEmail', email);
+            else localStorage.removeItem('userEmail');
+            localStorage.setItem('userPhoto', user.photoURL || '');
+        }
+
+        function firebaseErrorMessage(error) {
+            const messages = {
+                'auth/invalid-phone-number': 'Enter a valid 10-digit Indian mobile number.',
+                'auth/missing-phone-number': 'Enter your mobile number first.',
+                'auth/too-many-requests': 'Too many attempts. Please wait a while and try again.',
+                'auth/quota-exceeded': 'SMS quota has been reached. Please try again later.',
+                'auth/captcha-check-failed': 'reCAPTCHA verification failed. Please try again.',
+                'auth/invalid-app-credential': 'Phone verification could not be completed. Refresh the page and try again.',
+                'auth/invalid-verification-code': 'That OTP is incorrect. Check the code and try again.',
+                'auth/code-expired': 'That OTP has expired. Request a new code.',
+                'auth/session-expired': 'Your OTP session expired. Request a new code.',
+                'auth/operation-not-allowed': 'Phone sign-in is not enabled for this Firebase project yet.',
+                'auth/unauthorized-domain': 'This domain is not authorized for Firebase Authentication. Add it in Firebase Console → Authentication → Settings → Authorized domains.',
+                'auth/network-request-failed': 'Network error. Check your connection and try again.'
+            };
+            return messages[error?.code] || error?.message || 'Something went wrong. Please try again.';
+        }
+
+        function clearRecaptcha() {
+            if (recaptchaVerifier) {
+                recaptchaVerifier.clear();
+                recaptchaVerifier = null;
+            }
+        }
+
+        function getRecaptcha() {
+            if (!recaptchaVerifier) {
+                recaptchaVerifier = new RecaptchaVerifier('recaptcha-container', {
+                    size: 'invisible',
+                    callback: () => clearMessage(),
+                    'expired-callback': () => showMessage('reCAPTCHA expired. Please send the code again.', 'error')
+                }, auth);
+            }
+            return recaptchaVerifier;
+        }
+
+        function startResendCountdown() {
+            window.clearInterval(resendCountdown);
+            const resendButton = document.getElementById('resendOtpButton');
+            let seconds = 30;
+            resendButton.disabled = true;
+            resendButton.textContent = `Resend in ${seconds}s`;
+            resendCountdown = window.setInterval(() => {
+                seconds -= 1;
+                if (seconds <= 0) {
+                    window.clearInterval(resendCountdown);
+                    resendButton.disabled = false;
+                    resendButton.textContent = 'Resend code';
+                } else {
+                    resendButton.textContent = `Resend in ${seconds}s`;
+                }
+            }, 1000);
+        }
+
+        async function sendOtp() {
+            const digits = phoneInput.value.replace(/\D/g, '');
+            if (!/^[6-9]\d{9}$/.test(digits)) {
+                showMessage('Enter a valid 10-digit Indian mobile number.', 'error');
+                phoneInput.focus();
+                return;
+            }
+            currentPhone = `+91${digits}`;
+            phoneFlowActive = true;
+            const button = document.getElementById('sendOtpButton');
+            button.disabled = true;
+            button.innerHTML = 'Sending OTP <i class="fas fa-spinner fa-spin"></i>';
+            clearMessage();
+            try {
+                confirmationResult = await signInWithPhoneNumber(auth, currentPhone, getRecaptcha());
+                document.getElementById('sentToNumber').textContent = currentPhone;
+                document.getElementById('otpCode').value = '';
+                setActiveStep('otp');
+                showMessage(`A verification code was sent to ${currentPhone}.`, 'success');
+                startResendCountdown();
+                document.getElementById('otpCode').focus();
+            } catch (error) {
+                console.error('Could not send Firebase phone verification code:', error);
+                phoneFlowActive = false;
+                clearRecaptcha();
+                showMessage(firebaseErrorMessage(error), 'error');
+            } finally {
+                button.disabled = false;
+                button.innerHTML = 'Send OTP <i class="fas fa-arrow-right"></i>';
+            }
+        }
+
+        async function finishLogin(user, name, email, profileData = {}) {
+            const displayName = name || user.displayName || user.phoneNumber || 'User';
+            if (displayName && user.displayName !== displayName) {
+                await updateProfile(user, { displayName });
+            }
+            const contactEmail = email || profileData.email || user.email || '';
+            saveUserSession(user, displayName, contactEmail);
+            window.location.replace(homeUrl);
+        }
+
+        async function handleVerifiedPhone(user, credential) {
+            pendingPhoneUser = user;
+            let userData = {};
+            let profileExists = false;
+            try {
+                const profileSnapshot = await getDoc(doc(db, 'users', user.uid));
+                profileExists = profileSnapshot.exists();
+                if (profileExists) userData = profileSnapshot.data();
+            } catch (error) {
+                console.error('Could not load the Firebase user profile after phone verification:', error);
+                if (user.displayName) {
+                    showMessage('Phone verified. Your profile could not be loaded, but you can continue using your account.', 'info');
+                    await finishLogin(user, user.displayName, user.email || '', {});
+                    return;
+                }
+            }
+            pendingProfileData = userData;
+            const savedName = user.displayName || userData.name || '';
+            const isNewUser = getAdditionalUserInfo(credential)?.isNewUser ?? !profileExists;
+            if (!isNewUser && savedName) {
+                await finishLogin(user, savedName, userData.email || user.email || '', userData);
+                return;
+            }
+            document.getElementById('fullName').value = savedName;
+            document.getElementById('profileEmail').value = userData.email || user.email || '';
+            setActiveStep('profile');
+            showMessage('Your phone is verified. Add your name to finish creating your account.', 'success');
+        }
+
         onAuthStateChanged(auth, (user) => {
-            if (user) {
-                window.location.href = 'home.html';
+            if (user && !phoneFlowActive) {
+                window.location.replace(homeUrl);
             }
         });
 
-        // Google Login
+        document.getElementById('phoneForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            await sendOtp();
+        });
+
+        document.getElementById('otpForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const code = document.getElementById('otpCode').value.replace(/\D/g, '');
+            if (!/^\d{6}$/.test(code)) {
+                showMessage('Enter the 6-digit OTP sent to your mobile.', 'error');
+                return;
+            }
+            const button = document.getElementById('verifyOtpButton');
+            button.disabled = true;
+            button.innerHTML = 'Verifying <i class="fas fa-spinner fa-spin"></i>';
+            clearMessage();
+            try {
+                const credential = await confirmationResult.confirm(code);
+                await handleVerifiedPhone(credential.user, credential);
+            } catch (error) {
+                console.error('Firebase phone verification failed:', error);
+                showMessage(firebaseErrorMessage(error), 'error');
+            } finally {
+                button.disabled = false;
+                button.innerHTML = 'Verify &amp; continue <i class="fas fa-arrow-right"></i>';
+            }
+        });
+
+        document.getElementById('resendOtpButton').addEventListener('click', async () => {
+            if (!currentPhone) return;
+            const button = document.getElementById('resendOtpButton');
+            button.disabled = true;
+            button.textContent = 'Sending…';
+            try {
+                confirmationResult = await signInWithPhoneNumber(auth, currentPhone, getRecaptcha());
+                document.getElementById('otpCode').value = '';
+                showMessage(`A new verification code was sent to ${currentPhone}.`, 'success');
+                startResendCountdown();
+            } catch (error) {
+                console.error('Could not resend Firebase phone verification code:', error);
+                clearRecaptcha();
+                button.disabled = false;
+                button.textContent = 'Resend code';
+                showMessage(firebaseErrorMessage(error), 'error');
+            }
+        });
+
+        document.getElementById('changePhoneButton').addEventListener('click', () => {
+            confirmationResult = null;
+            pendingPhoneUser = null;
+            pendingProfileData = {};
+            phoneFlowActive = false;
+            window.clearInterval(resendCountdown);
+            clearRecaptcha();
+            setActiveStep('phone');
+            phoneInput.focus();
+        });
+
+        document.getElementById('profileForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('profileEmail').value.trim();
+            if (name.length < 2) {
+                showMessage('Enter your name (at least 2 characters).', 'error');
+                return;
+            }
+            if (email && !document.getElementById('profileEmail').checkValidity()) {
+                showMessage('Enter a valid email address, or leave it blank.', 'error');
+                return;
+            }
+            const button = document.getElementById('finishProfileButton');
+            button.disabled = true;
+            button.innerHTML = 'Saving details <i class="fas fa-spinner fa-spin"></i>';
+            try {
+                const user = pendingPhoneUser || auth.currentUser;
+                if (!user) throw new Error('Your phone sign-in session expired. Please request a new OTP.');
+                const now = new Date().toISOString();
+                await updateProfile(user, { displayName: name });
+                await setDoc(doc(db, 'users', user.uid), {
+                    name,
+                    email,
+                    phone: user.phoneNumber || currentPhone,
+                    authProvider: 'phone',
+                    createdAt: pendingProfileData.createdAt || now,
+                    updatedAt: now
+                }, { merge: true });
+                saveUserSession(user, name, email);
+                window.location.replace(homeUrl);
+            } catch (error) {
+                console.error('Could not finish setting up the phone account:', error);
+                showMessage(error.message || 'Could not save your profile. Please try again.', 'error');
+            } finally {
+                button.disabled = false;
+                button.innerHTML = 'Save and continue <i class="fas fa-arrow-right"></i>';
+            }
+        });
+
         document.getElementById('googleLoginBtn').addEventListener('click', async () => {
             try {
                 const result = await signInWithPopup(auth, googleProvider);
-                localStorage.setItem('userName', result.user.displayName);
-                localStorage.setItem('userEmail', result.user.email);
-                window.location.href = 'home.html';
+                saveUserSession(result.user, result.user.displayName, result.user.email);
+                window.location.replace(homeUrl);
             } catch (error) {
-                document.getElementById('message').innerText = error.message;
-                document.getElementById('message').className = 'message error';
+                console.error('Google sign-in failed:', error);
+                showMessage(error.message || 'Could not sign in with Google. Please try again.', 'error');
             }
         });
 
-        // Email Login
-        document.getElementById('loginForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
+        document.getElementById('loginForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const email = document.getElementById('email').value.trim();
             const password = document.getElementById('password').value;
-            
+            const button = event.currentTarget.querySelector('button[type="submit"]');
+            button.disabled = true;
+            button.textContent = 'Signing in…';
             try {
-                const userCredential = await signInWithEmailAndPassword(auth, email, password);
-                localStorage.setItem('userName', userCredential.user.displayName || email.split('@')[0]);
-                localStorage.setItem('userEmail', email);
-                window.location.href = 'home.html';
+                const result = await signInWithEmailAndPassword(auth, email, password);
+                saveUserSession(result.user, result.user.displayName || email.split('@')[0], email);
+                window.location.replace(homeUrl);
             } catch (error) {
-                document.getElementById('message').innerText = 'Invalid email or password';
-                document.getElementById('message').className = 'message error';
+                console.error('Email sign-in failed:', error);
+                showMessage(error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password'
+                    ? 'Email or password is incorrect.'
+                    : firebaseErrorMessage(error), 'error');
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Sign in with email';
             }
+        });
+
+        phoneInput.addEventListener('input', () => {
+            phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+        });
+        document.getElementById('otpCode').addEventListener('input', (event) => {
+            event.currentTarget.value = event.currentTarget.value.replace(/\D/g, '').slice(0, 6);
         });
     </script>
-
-    <link rel="stylesheet" href="ui-overhaul.css">
-</head>
-<body>
-
-<div class="container">
-    <div class="back-link">
-        <a href="index.html">← Back</a>
-    </div>
-    
-    <h2>Welcome back</h2>
-    <div class="subtitle">Sign in to continue</div>
-    
-    <div id="message" class="message"></div>
-    
-    <div class="social-buttons">
-        <button class="social-btn google" id="googleLoginBtn">
-            <svg width="20" height="20" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-            </svg>
-            Continue with Google
-        </button>
-    </div>
-    
-    <div class="divider"><span>or</span></div>
-    
-    <form id="loginForm">
-        <div class="input-group">
-            <input type="email" id="email" placeholder="Email address" required>
-        </div>
-        <div class="input-group">
-            <input type="password" id="password" placeholder="Password" required>
-        </div>
-        <button type="submit" class="login-btn">Sign in →</button>
-    </form>
-    
-    <div class="register-link">
-        New here? <a href="register.html">Create an account</a>
-    </div>
-</div>
-
-<script type="module" src="site-auth-ui.js"></script>
+    <script type="module" src="site-auth-ui.js"></script>
 </body>
 </html>

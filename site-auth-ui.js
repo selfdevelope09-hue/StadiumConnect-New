@@ -36,7 +36,7 @@ const staffPages = new Set([
 ]);
 
 function ensureBrandAssets() {
-    const brands = new Set(document.querySelectorAll(".logo, header .brand, .header .brand"));
+    const brands = new Set(document.querySelectorAll(".logo, header .brand, .header .brand, .auth-brand"));
 
     brands.forEach((brand) => {
         if (brand.querySelector("img")) return;
@@ -50,7 +50,7 @@ function ensureBrandAssets() {
         brand.prepend(logo);
     });
 
-    if (!document.querySelector(".logo, .brand, .vendor-site-brand, .footer-brand")) {
+    if (!document.querySelector(".logo, .brand, .vendor-site-brand, .footer-brand, .auth-brand")) {
         const brandedHeading = [...document.querySelectorAll("header h1, header h2, .header h1, .header h2")]
             .find((heading) => heading.textContent.includes("StadiumConnect"));
 
