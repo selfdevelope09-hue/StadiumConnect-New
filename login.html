@@ -54,7 +54,8 @@
             box-shadow: 0 0 0 36px rgba(255,255,255,.04), 0 0 0 72px rgba(255,255,255,.035);
             pointer-events: none;
         }
-        .auth-brand {
+        .auth-brand,
+        .auth-brand.brand {
             position: relative;
             z-index: 1;
             display: inline-flex;
@@ -66,6 +67,7 @@
             font-weight: 850;
             text-decoration: none;
         }
+        .auth-brand.brand { color: #fff !important; }
         .auth-brand img { width: 42px; height: 42px; object-fit: contain; border-radius: 10px; background: #fff; }
         .auth-welcome-copy { position: relative; z-index: 1; max-width: 470px; margin: auto 0; padding: 60px 0; }
         .auth-eyebrow {
@@ -175,7 +177,7 @@
 <body class="auth-page">
     <main class="auth-layout">
         <aside class="auth-welcome">
-            <a class="auth-brand" href="home.html"><img src="web-logo.png" alt="StadiumConnect logo">StadiumConnect</a>
+            <a class="auth-brand brand" href="home.html"><img src="web-logo.png" alt="StadiumConnect logo">StadiumConnect</a>
             <div class="auth-welcome-copy">
                 <span class="auth-eyebrow"><i class="fas fa-sparkles"></i> Discover. Connect. Celebrate.</span>
                 <h1>Your event starts with the right people.</h1>
