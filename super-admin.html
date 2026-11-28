@@ -390,5 +390,6 @@
     window.copyText = (txt) => { navigator.clipboard.writeText(txt); showToast('Copied'); };
     window.updateBookingStatusDirect = async (id, status) => { await updateDoc(doc(db, 'bookings', id), { status }); showToast(`Status ${status}`); };
 </script>
+<script type="module" src="site-auth-ui.js"></script>
 </body>
 </html>

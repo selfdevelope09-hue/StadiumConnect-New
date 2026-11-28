@@ -603,8 +603,311 @@
     </style>
 
     <link rel="stylesheet" href="ui-overhaul.css">
+    <style>
+        body.light-mode {
+            background: #f3f6fb;
+            color: #12233d;
+        }
+
+        body.light-mode .header {
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom-color: #e4eaf2;
+            box-shadow: 0 8px 26px rgba(20, 38, 63, 0.06);
+        }
+
+        .container {
+            max-width: 1440px;
+            grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.85fr);
+            align-items: start;
+            gap: 22px;
+        }
+
+        .booking-steps {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 2px;
+        }
+
+        .booking-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            padding: 12px 14px;
+            border: 1px solid #e1e8f0;
+            border-radius: 14px;
+            background: #fff;
+            color: #52657e;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 650;
+            transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .booking-step:hover,
+        .booking-step.is-active {
+            border-color: #2463eb;
+            color: #173c85;
+            box-shadow: 0 5px 16px rgba(36, 99, 235, 0.1);
+        }
+
+        .booking-step-number {
+            display: grid;
+            width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            place-items: center;
+            border-radius: 50%;
+            background: #edf3ff;
+            color: #2463eb;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .visual-panel,
+        .booking-panel {
+            border: 1px solid #e4eaf2;
+            border-radius: 22px;
+            background: #fff;
+            box-shadow: 0 12px 34px rgba(20, 38, 63, 0.07);
+            color: #12233d;
+        }
+
+        .visual-panel {
+            grid-column: 2;
+            grid-row: 2;
+            position: sticky;
+            top: 96px;
+            max-height: calc(100vh - 112px);
+            overflow-y: auto;
+            padding: 18px;
+        }
+
+        .booking-panel {
+            grid-column: 1;
+            grid-row: 2;
+            max-height: none;
+            overflow: visible;
+            padding: 24px;
+        }
+
+        .stadium-canvas {
+            height: clamp(230px, 28vw, 340px);
+            border-radius: 17px;
+            box-shadow: none;
+        }
+
+        .canvas-controls {
+            color: #687a91;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .selection-info {
+            background: #f3f6fb;
+            border: 1px solid #e7edf5;
+            border-radius: 16px;
+        }
+
+        body.light-mode .selection-info {
+            background: #f3f6fb;
+        }
+
+        .selection-info > div > div:last-child {
+            color: #61738b;
+            font-size: 12px;
+        }
+
+        .ai-advice {
+            border-radius: 14px;
+            background: #eff5ff;
+            color: #334d72;
+        }
+
+        .stadium-name {
+            color: #142640;
+            font-size: clamp(22px, 2.4vw, 30px);
+        }
+
+        .stadium-location {
+            color: #65768d !important;
+        }
+
+        .rating {
+            background: #fff6e8;
+            color: #87530c;
+        }
+
+        .amenities-section {
+            background: #f2f7ff;
+            color: #24466f;
+        }
+
+        .amenity-tag {
+            background: #e5efff;
+            color: #315a91;
+        }
+
+        .main-image {
+            border-radius: 16px;
+        }
+
+        .portion-btn {
+            border-color: #dce5ef;
+            background: #f7f9fc;
+            color: #42556f;
+            border-radius: 13px;
+            padding: 12px 8px;
+        }
+
+        .portion-btn.selected {
+            color: #fff;
+        }
+
+        .form-group label {
+            color: #30445e;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            border-color: #dce5ef;
+            border-radius: 12px;
+            background: #f8fafc;
+            color: #142640;
+        }
+
+        body.light-mode .form-group input,
+        body.light-mode .form-group select,
+        body.light-mode .form-group textarea {
+            background: #f8fafc;
+            color: #142640;
+            border-color: #dce5ef;
+        }
+
+        .weather-widget,
+        .booking-summary,
+        .agent-card {
+            border: 1px solid #e4eaf2;
+            border-radius: 16px;
+            background: #f8fafc;
+            color: #30445e;
+        }
+
+        .calendar-day {
+            background: #f4f7fb;
+            color: #344a67;
+        }
+
+        .calendar-day.blocked {
+            color: #9c3e45;
+        }
+
+        .summary-row {
+            border-bottom-color: #e3eaf2;
+        }
+
+        .summary-total {
+            border-top-color: #2463eb;
+            color: #1748a6;
+        }
+
+        .price-calculator {
+            border: 1px solid #dfeaff;
+            background: linear-gradient(135deg, #eff5ff, #f8fbff) !important;
+            border-radius: 16px !important;
+        }
+
+        .price-calculator > div:first-child {
+            color: #60738e !important;
+        }
+
+        .price-amount {
+            color: #1748a6 !important;
+            font-size: 38px !important;
+        }
+
+        .booking-sidebar-summary .book-btn {
+            margin-top: 8px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #2463eb, #1748a6);
+            font-size: 15px;
+            padding: 15px;
+        }
+
+        .booking-sidebar-summary .agent-card {
+            margin-bottom: 0;
+        }
+
+        #bookingForm,
+        #bookingCalendar,
+        #bookingSummary {
+            scroll-margin-top: 104px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .booking-steps {
+                grid-column: 1;
+            }
+
+            .visual-panel {
+                grid-column: 1;
+                grid-row: 2;
+                position: relative;
+                top: auto;
+                max-height: none;
+                overflow: visible;
+            }
+
+            .booking-panel {
+                grid-column: 1;
+                grid-row: 3;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .container {
+                padding: 16px;
+                gap: 14px;
+            }
+
+            .booking-steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .booking-step {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .booking-panel,
+            .visual-panel {
+                padding: 16px;
+                border-radius: 18px;
+            }
+
+            .stadium-canvas {
+                height: 230px;
+            }
+
+            .portion-buttons {
+                gap: 7px;
+            }
+
+            .portion-btn {
+                font-size: 12px;
+            }
+        }
+    </style>
 </head>
-<body>
+<body class="light-mode">
 
 <div class="bg-animation"></div>
 
@@ -621,8 +924,14 @@
 </header>
 
 <div class="container">
+    <nav class="booking-steps" aria-label="Booking steps">
+        <a class="booking-step is-active" href="#stadiumCanvas"><span class="booking-step-number">1</span><span>Choose your space</span></a>
+        <a class="booking-step" href="#bookingForm"><span class="booking-step-number">2</span><span>Event details</span></a>
+        <a class="booking-step" href="#bookingCalendar"><span class="booking-step-number">3</span><span>Check availability</span></a>
+        <a class="booking-step" href="#bookingSummary"><span class="booking-step-number">4</span><span>Review &amp; request</span></a>
+    </nav>
     <!-- LEFT PANEL -->
-    <div class="visual-panel">
+    <div class="visual-panel" id="visualPanel">
         <div class="stadium-canvas">
             <canvas id="stadiumCanvas" width="700" height="420"></canvas>
         </div>
@@ -633,7 +942,7 @@
         <div class="selection-info">
             <div><div class="selection-percentage" id="selectedPercent">0%</div><div>Selected Area</div></div>
             <div><div class="selection-percentage" id="estimatedSeats">0</div><div>Estimated Seats</div></div>
-            <div><div class="selection-percentage" id="pricePerPerson">₹0</div><div>Per Person</div></div>
+            <div><div class="selection-percentage" id="pricePerPerson">—</div><div>Per Person</div></div>
         </div>
         <div id="aiAdviceBox" class="ai-advice">
             <i class="fas fa-robot"></i> 🤖 AI: Select a portion to get smart pricing & capacity insights
@@ -710,7 +1019,7 @@
         </div>
 
         <!-- Calendar for Blocked Dates -->
-        <div class="calendar-section">
+        <div class="calendar-section" id="bookingCalendar">
             <div class="calendar-header">
                 <button class="back-btn" style="padding: 6px 12px;" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
                 <span id="currentMonth"></span>
@@ -753,6 +1062,26 @@
 
     AOS.init({ duration: 800, once: true });
 
+    const visualPanel = document.getElementById('visualPanel');
+    const sidebarSummary = document.createElement('div');
+    sidebarSummary.className = 'booking-sidebar-summary';
+    [
+        document.getElementById('bookingSummary'),
+        document.querySelector('.price-calculator'),
+        document.querySelector('.book-btn'),
+        document.getElementById('agentCard')
+    ].forEach((element) => {
+        if (element) sidebarSummary.append(element);
+    });
+    visualPanel.append(sidebarSummary);
+
+    document.querySelectorAll('.booking-step').forEach((step) => {
+        step.addEventListener('click', () => {
+            document.querySelectorAll('.booking-step').forEach((item) => item.classList.remove('is-active'));
+            step.classList.add('is-active');
+        });
+    });
+
     const firebaseConfig = {
         apiKey: "AIzaSyAzorBcavy3e12mTbGKgUud-Mm-TxnnZIM",
         authDomain: "stadiumconnect-8fecb.firebaseapp.com",
@@ -789,6 +1118,8 @@
     let currentMonth = new Date().getMonth();
     let currentYear = new Date().getFullYear();
     const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const eventDateInput = document.getElementById('eventDate');
+    eventDateInput.min = formatLocalDate(new Date());
 
     const canvas = document.getElementById('stadiumCanvas');
     const ctx = canvas.getContext('2d');
@@ -904,8 +1235,11 @@
         document.getElementById('summaryGST').innerHTML = `₹${gst.toLocaleString()}`;
         document.getElementById('summaryTotal').innerHTML = `Total: ₹${totalPrice.toLocaleString()}`;
         
-        const guestInput = document.getElementById('guestCount').value;
-        let guestCount = guestInput ? parseInt(guestInput) : 0;
+        const guestInput = Number.parseInt(document.getElementById('guestCount').value, 10);
+        const guestCount = Number.isFinite(guestInput) && guestInput > 0 ? guestInput : 0;
+        document.getElementById('pricePerPerson').textContent = guestCount
+            ? `₹${Math.ceil(totalPrice / guestCount).toLocaleString()}`
+            : '—';
         let adviceMsg = "";
         if (guestCount > 0) {
             if (guestCount > estimatedSeatsCount) {
@@ -1020,11 +1354,30 @@
         updateSelectionAndAI(50);
         drawCalendar();
         
-        // Weather on date change
-        document.getElementById('eventDate').addEventListener('change', (e) => {
-            if (e.target.value && stadium.city) {
-                fetchWeather(e.target.value, stadium.city);
+        eventDateInput.addEventListener('change', (e) => {
+            const date = e.target.value;
+            if (!date) {
+                selectedDate = null;
+                drawCalendar();
+                return;
             }
+            if (isBeforeToday(date) || stadium.blockedDates?.includes(date)) {
+                e.target.value = '';
+                selectedDate = null;
+                drawCalendar();
+                showToast(
+                    isBeforeToday(date) ? 'Please choose a future event date.' : 'This date is blocked. Please select another date.',
+                    true
+                );
+                return;
+            }
+
+            selectedDate = date;
+            const selected = new Date(`${date}T00:00:00`);
+            currentMonth = selected.getMonth();
+            currentYear = selected.getFullYear();
+            drawCalendar();
+            if (stadium.city) fetchWeather(date, stadium.city);
         });
     }
 
@@ -1053,6 +1406,17 @@
         }
     }
 
+    function formatLocalDate(date) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    }
+
+    function isBeforeToday(dateString) {
+        const date = new Date(`${dateString}T00:00:00`);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        return Number.isNaN(date.getTime()) || date < today;
+    }
+
     function drawCalendar() {
         const firstDay = new Date(currentYear, currentMonth, 1).getDay();
         const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
@@ -1061,15 +1425,22 @@
         for (let i = 0; i < firstDay; i++) html += '<div></div>';
         for (let d = 1; d <= daysInMonth; d++) {
             const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-            const isBlocked = stadium.blockedDates?.includes(dateStr) || false;
+            const isBlocked = isBeforeToday(dateStr) || stadium.blockedDates?.includes(dateStr) || false;
             const isSelected = selectedDate === dateStr;
             html += `<div class="calendar-day ${isBlocked ? 'blocked' : 'available'} ${isSelected ? 'selected' : ''}" 
-                onclick="${!isBlocked ? `selectDate('${dateStr}')` : ''}">${d}</div>`;
+                aria-disabled="${isBlocked}" onclick="${isBlocked ? '' : `selectDate('${dateStr}')`}">${d}</div>`;
         }
         document.getElementById('calendarGrid').innerHTML = html;
     }
 
     window.selectDate = (date) => {
+        if (isBeforeToday(date) || stadium.blockedDates?.includes(date)) {
+            showToast(
+                isBeforeToday(date) ? 'Please choose a future event date.' : 'This date is blocked. Please select another date.',
+                true
+            );
+            return;
+        }
         selectedDate = date;
         document.getElementById('eventDate').value = date;
         drawCalendar();
@@ -1134,6 +1505,10 @@
             showToast('❌ This date is blocked! Please select another date.', true);
             return;
         }
+        if (isBeforeToday(eventDate)) {
+            showToast('Please choose a future event date.', true);
+            return;
+        }
         
         const basePrice = Math.floor(stadium.basePrice * (selectedPercent / 100));
         const gst = Math.floor(basePrice * 0.18);
@@ -1183,5 +1558,6 @@
 
     loadStadium();
 </script>
+<script type="module" src="site-auth-ui.js"></script>
 </body>
 </html>

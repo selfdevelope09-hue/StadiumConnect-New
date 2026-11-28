@@ -715,101 +715,1075 @@
     </style>
 
     <link rel="stylesheet" href="ui-overhaul.css">
+    <style>
+        .vendor-site-header {
+            min-height: 60px;
+            padding: 8px clamp(16px, 3vw, 40px) !important;
+        }
+
+        .vendor-site-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #102b56;
+            font-size: 17px;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .vendor-site-brand img {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            object-fit: cover;
+        }
+
+        .vendor-site-brand span {
+            color: #50a92f;
+        }
+
+        .vendor-site-nav,
+        .vendor-site-actions {
+            display: flex;
+            align-items: center;
+            gap: clamp(12px, 2vw, 26px);
+        }
+
+        .vendor-site-nav a {
+            color: #243f63;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .vendor-site-nav a:hover {
+            color: #1f63ff;
+        }
+
+        .vendor-site-actions a,
+        .vendor-site-actions button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 36px;
+            padding: 8px 13px;
+            border: 1px solid #dce5f2;
+            border-radius: 10px;
+            background: #fff;
+            color: #102b56;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .vendor-site-actions .vendor-get-started {
+            border-color: #102b56;
+            background: #102b56;
+            color: #fff;
+        }
+
+        .vendor-page-shell {
+            width: min(100% - 48px, 1280px) !important;
+            max-width: 1280px;
+            padding: 18px 0 56px !important;
+        }
+
+        .vendor-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 16px;
+            color: #647996;
+            font-size: 13px;
+        }
+
+        .vendor-breadcrumb a {
+            color: #647996;
+            text-decoration: none;
+        }
+
+        .vendor-breadcrumb a:hover,
+        .vendor-text-link:hover {
+            color: #1745a4;
+        }
+
+        .vendor-breadcrumb i {
+            font-size: 9px;
+        }
+
+        .vendor-detail-hero,
+        .vendor-main-column > section,
+        .booking-form-card {
+            border: 1px solid #e2eaf5;
+            border-radius: 20px;
+            background: #fff;
+            box-shadow: 0 8px 26px rgba(16, 43, 86, 0.07);
+            color: #102b56;
+        }
+
+        .vendor-detail-hero {
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .vendor-hero-top {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            min-height: 225px;
+        }
+
+        .vendor-hero-identity {
+            display: grid;
+            grid-template-columns: 132px minmax(0, 1fr);
+            align-items: center;
+            gap: 22px;
+            padding: 26px;
+            background: linear-gradient(135deg, #fff, #f3f7ff);
+        }
+
+        .vendor-hero-logo {
+            width: 132px;
+            height: 132px;
+            border: 1px solid #e2eaf5;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 8px 22px rgba(16, 43, 86, 0.12);
+            object-fit: cover;
+        }
+
+        .vendor-identity-copy {
+            min-width: 0;
+        }
+
+        .vendor-title-row,
+        .vendor-hero-actions,
+        .vendor-meta-row,
+        .vendor-specialties,
+        .vendor-hero-footer,
+        .vendor-section-heading,
+        .vendor-section-heading > div {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .vendor-title-row {
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .vendor-title-row h1 {
+            margin: 0;
+            color: #102b56;
+            font-size: clamp(24px, 2.8vw, 34px);
+            font-weight: 800;
+            letter-spacing: -0.045em;
+        }
+
+        .vendor-verified {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 30px;
+            background: #e4f7e9;
+            color: #218348;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .vendor-tagline {
+            margin: 7px 0 14px;
+            color: #647996;
+            font-size: 14px;
+        }
+
+        .vendor-meta-row {
+            gap: 8px 16px;
+            color: #415875;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .vendor-meta-row > span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .vendor-meta-row i,
+        .vendor-rating-stars {
+            color: #f2a900;
+        }
+
+        .vendor-hero-actions {
+            gap: 8px;
+            margin: 14px 0 0;
+        }
+
+        .vendor-action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 38px;
+            padding: 8px 13px;
+            border: 1px solid #dce5f2;
+            border-radius: 11px;
+            background: #fff;
+            color: #102b56;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .vendor-action-button:hover {
+            border-color: #9ebcf0;
+            background: #f5f8ff;
+        }
+
+        .vendor-action-button.is-saved {
+            color: #e34d67;
+        }
+
+        .vendor-book-now {
+            border-color: #1f63ff;
+            background: #1f63ff;
+            color: #fff;
+        }
+
+        .vendor-book-now:hover {
+            border-color: #1745a4;
+            background: #1745a4;
+            color: #fff;
+        }
+
+        .vendor-cover {
+            position: relative;
+            min-height: 225px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #dce9ff, #f5f8ff);
+        }
+
+        .vendor-cover img {
+            width: 100%;
+            height: 100%;
+            min-height: 225px;
+            position: absolute;
+            inset: 0;
+            object-fit: cover;
+        }
+
+        .vendor-cover-placeholder {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: #9bb1d1;
+            font-size: 52px;
+        }
+
+        .vendor-hero-footer {
+            justify-content: space-between;
+            gap: 14px;
+            min-height: 55px;
+            padding: 10px 24px;
+            border-top: 1px solid #e7edf6;
+        }
+
+        .vendor-specialties {
+            gap: 7px;
+        }
+
+        .vendor-specialty-chip {
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #edf3fd;
+            color: #365273;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .vendor-tabs {
+            position: sticky;
+            top: 68px;
+            z-index: 20;
+            display: flex;
+            gap: 5px;
+            margin: 0 0 18px;
+            padding: 4px 10px;
+            overflow-x: auto;
+            border: 1px solid #e2eaf5;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.97);
+            box-shadow: 0 4px 14px rgba(16, 43, 86, 0.05);
+            scrollbar-width: thin;
+        }
+
+        .vendor-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 auto;
+            min-height: 43px;
+            padding: 10px 15px;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            background: transparent;
+            color: #647996;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .vendor-tab.active,
+        .vendor-tab:hover {
+            border-bottom-color: #1f63ff;
+            color: #1f63ff;
+        }
+
+        .vendor-content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 340px;
+            align-items: start;
+            gap: 18px;
+        }
+
+        .vendor-content-grid[hidden] {
+            display: none !important;
+        }
+
+        .vendor-main-column {
+            display: grid;
+            min-width: 0;
+            gap: 18px;
+        }
+
+        .vendor-overview-section,
+        .vendor-main-column .reviews-section {
+            min-width: 0;
+            padding: clamp(18px, 2.5vw, 28px);
+        }
+
+        .vendor-section-heading {
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .vendor-section-heading > div {
+            display: block;
+        }
+
+        .vendor-section-heading h2 {
+            margin: 0;
+            color: #102b56;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .vendor-eyebrow {
+            display: block;
+            margin-bottom: 5px;
+            color: #8293ac;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .vendor-text-link {
+            color: #1f63ff;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .vendor-about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(240px, 1.05fr);
+            gap: 20px;
+        }
+
+        .vendor-description {
+            margin: 0;
+            color: #526984;
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        .vendor-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 16px;
+            margin-top: 18px;
+        }
+
+        .vendor-highlight {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: #415875;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .vendor-highlight i {
+            margin-top: 2px;
+            color: #3caf64;
+        }
+
+        .vendor-gallery-preview {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+            align-content: start;
+        }
+
+        .vendor-gallery-preview .gallery-item {
+            aspect-ratio: 1.15;
+            border-radius: 12px;
+        }
+
+        .vendor-gallery-preview .gallery-item:first-child {
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .vendor-gallery-preview .gallery-item:first-child img {
+            min-height: 100%;
+        }
+
+        .vendor-gallery-link {
+            grid-column: 1 / -1;
+            justify-self: center;
+            margin-top: 1px;
+        }
+
+        .vendor-stat-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-top: 22px;
+            padding: 16px 8px;
+            border: 1px solid #e2ecfb;
+            border-radius: 14px;
+            background: #edf4ff;
+        }
+
+        .vendor-stat {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 2px 8px;
+            border-right: 1px solid #d8e4f7;
+            color: #1f63ff;
+        }
+
+        .vendor-stat:last-child {
+            border-right: 0;
+        }
+
+        .vendor-stat i {
+            font-size: 19px;
+        }
+
+        .vendor-stat strong,
+        .vendor-stat span {
+            display: block;
+        }
+
+        .vendor-stat strong {
+            color: #102b56;
+            font-size: 13px;
+        }
+
+        .vendor-stat span {
+            margin-top: 2px;
+            color: #647996;
+            font-size: 10px;
+        }
+
+        .vendor-subsection {
+            margin-top: 28px;
+            scroll-margin-top: 130px;
+        }
+
+        .vendor-subsection:first-child {
+            margin-top: 0;
+        }
+
+        .vendor-subsection-title {
+            margin: 0 0 13px;
+            color: #102b56;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .vendor-full-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 12px;
+        }
+
+        .vendor-service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: 12px;
+        }
+
+        .vendor-service-card {
+            padding: 16px;
+            border: 1px solid #e3ebf7;
+            border-radius: 13px;
+            background: #fbfcff;
+        }
+
+        .vendor-service-card h3 {
+            margin: 0 0 7px;
+            color: #102b56;
+            font-size: 14px;
+        }
+
+        .vendor-service-card p {
+            margin: 0;
+            color: #647996;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .vendor-service-price {
+            display: block;
+            margin-top: 12px;
+            color: #1f63ff;
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .vendor-faq-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .vendor-faq-list details {
+            padding: 13px 15px;
+            border: 1px solid #e3ebf7;
+            border-radius: 12px;
+            background: #fbfcff;
+        }
+
+        .vendor-faq-list summary {
+            color: #102b56;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .vendor-faq-list p {
+            margin: 9px 0 0;
+            color: #647996;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .vendor-contact-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 18px;
+            border-radius: 14px;
+            background: #edf4ff;
+        }
+
+        .vendor-contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .vendor-contact-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 12px;
+            border: 1px solid #dce5f2;
+            border-radius: 10px;
+            background: #fff;
+            color: #1f63ff;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .vendor-empty-state {
+            padding: 22px;
+            border-radius: 12px;
+            background: #f5f8fd;
+            color: #647996;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .vendor-promo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            background: linear-gradient(115deg, #102b56, #1d4d91);
+            color: #fff;
+        }
+
+        .vendor-promo h3 {
+            margin: 0 0 5px;
+            color: #fff;
+            font-size: 17px;
+        }
+
+        .vendor-promo p {
+            margin: 0;
+            color: #d7e4f7;
+            font-size: 12px;
+        }
+
+        .vendor-promo button {
+            flex: 0 0 auto;
+            padding: 10px 15px;
+            border: 0;
+            border-radius: 22px;
+            background: #fff;
+            color: #102b56;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .booking-form-card {
+            position: sticky;
+            top: 128px;
+            margin: 0;
+            padding: 20px !important;
+        }
+
+        .booking-card-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 14px;
+        }
+
+        .booking-icon {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 12px;
+            background: #edf4ff;
+            color: #1f63ff;
+        }
+
+        .booking-form-card .form-title {
+            margin: 0;
+            color: #102b56;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .booking-card-heading p {
+            margin: 3px 0 0;
+            color: #647996;
+            font-size: 11px;
+        }
+
+        .booking-form-card .form-group {
+            margin-bottom: 12px;
+        }
+
+        .booking-form-card .form-group label,
+        .booking-form-card .agent-id-field label {
+            margin: 0 0 5px;
+            color: #415875;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .booking-form-card .form-group input,
+        .booking-form-card .form-group select,
+        .booking-form-card .form-group textarea,
+        .booking-form-card .agent-id-field input {
+            min-height: 42px;
+            padding: 9px 11px;
+            border: 1px solid #dce5f2 !important;
+            border-radius: 10px;
+            background: #fff !important;
+            color: #102b56 !important;
+            font-size: 12px;
+        }
+
+        .booking-form-card .form-group textarea {
+            min-height: 72px;
+        }
+
+        .booking-form-card .form-row {
+            gap: 10px;
+        }
+
+        .booking-form-card .action-buttons {
+            margin-top: 14px;
+        }
+
+        .booking-form-card .book-btn {
+            width: 100%;
+            min-height: 44px;
+            padding: 11px 14px;
+            border-radius: 11px;
+            background: #39ae42;
+            font-size: 13px;
+        }
+
+        .booking-form-card .call-btn {
+            min-height: 44px;
+            padding: 10px;
+            border-radius: 11px;
+            font-size: 12px;
+        }
+
+        .booking-price-hint {
+            margin: 0 0 12px;
+            color: #647996;
+            font-size: 12px;
+        }
+
+        .booking-trust {
+            margin-top: 12px;
+            color: #647996;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .booking-trust i {
+            color: #16834b;
+        }
+
+        .booking-form-card .agent-id-field span,
+        .booking-form-card #agentSuggestion {
+            color: #647996 !important;
+            font-size: 10px;
+        }
+
+        .vendor-main-column .reviews-section {
+            margin: 0;
+        }
+
+        .vendor-main-column .reviews-section .section-title {
+            display: none;
+        }
+
+        .vendor-main-column .reviews-summary {
+            justify-content: flex-start;
+            align-items: stretch;
+            gap: 16px;
+        }
+
+        .vendor-main-column .avg-rating-box {
+            min-width: 150px;
+            border: 1px solid #e2ecfb;
+            border-radius: 14px;
+            background: #f3f7ff;
+        }
+
+        .vendor-main-column .total-reviews {
+            color: #647996;
+        }
+
+        .vendor-main-column .rating-distribution {
+            max-width: 420px;
+        }
+
+        .vendor-main-column .review-card {
+            border: 1px solid #e2eaf5;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 3px 12px rgba(16, 43, 86, 0.04);
+        }
+
+        .vendor-main-column .review-text {
+            color: #526984;
+        }
+
+        .vendor-main-column .review-date,
+        .vendor-main-column .rating-count {
+            color: #8293ac;
+        }
+
+        .vendor-page-error {
+            padding: 50px 20px;
+            border: 1px solid #e2eaf5;
+            border-radius: 16px;
+            background: #fff;
+            color: #647996;
+            text-align: center;
+        }
+
+        .vendor-page-error h1 {
+            margin-bottom: 10px;
+            color: #102b56;
+        }
+
+        @media (max-width: 900px) {
+            .vendor-content-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .booking-form-card {
+                position: static;
+                grid-row: 1;
+            }
+
+            .vendor-main-column {
+                grid-row: 2;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .vendor-site-header {
+                justify-content: space-between;
+            }
+
+            .vendor-site-nav {
+                display: none;
+            }
+
+            .vendor-site-actions {
+                gap: 6px;
+            }
+
+            .vendor-site-actions a,
+            .vendor-site-actions button {
+                min-height: 34px;
+                padding: 7px 9px;
+            }
+
+            .vendor-page-shell {
+                width: min(100% - 24px, 1280px) !important;
+                padding-top: 12px !important;
+            }
+
+            .vendor-hero-top {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .vendor-cover {
+                min-height: 190px;
+                grid-row: 1;
+            }
+
+            .vendor-cover img {
+                min-height: 190px;
+            }
+
+            .vendor-hero-identity {
+                grid-template-columns: 76px minmax(0, 1fr);
+                gap: 14px;
+                padding: 18px;
+            }
+
+            .vendor-hero-logo {
+                width: 76px;
+                height: 76px;
+                border-radius: 14px;
+            }
+
+            .vendor-title-row h1 {
+                font-size: 23px;
+            }
+
+            .vendor-hero-footer {
+                align-items: flex-start;
+                padding: 12px 16px;
+            }
+
+            .vendor-tabs {
+                top: 58px;
+                margin-bottom: 12px;
+            }
+
+            .vendor-tab {
+                min-height: 40px;
+                padding: 9px 12px;
+            }
+
+            .vendor-about-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .vendor-gallery-preview {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                max-height: 180px;
+                overflow: hidden;
+            }
+
+            .vendor-stat-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px 0;
+            }
+
+            .vendor-stat:nth-child(2) {
+                border-right: 0;
+            }
+
+            .vendor-stat:nth-child(n + 3) {
+                padding-top: 10px;
+                border-top: 1px solid #d8e4f7;
+            }
+
+            .vendor-section-heading {
+                align-items: flex-start;
+            }
+
+            .vendor-promo {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .vendor-main-column .reviews-summary {
+                align-items: center;
+            }
+
+            .vendor-main-column .rating-distribution {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
 
 <div class="bg-animation"></div>
 
-<header class="header">
-    <div style="display: flex; gap: 15px; align-items: center;">
-        <button class="back-btn" onclick="window.location.href='directory.html'"><i class="fas fa-arrow-left"></i></button>
-        <div class="logo" onclick="window.location.href='home.html'"><img src="web-logo.png" alt="StadiumConnect logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px;">Stadium<span>Connect</span></div>
-    </div>
-    <div style="display: flex; gap: 12px;">
-        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+<header class="header vendor-site-header">
+    <a class="vendor-site-brand" href="home.html"><img src="web-logo.png" alt="StadiumConnect logo">Stadium<span>Connect</span></a>
+    <nav class="vendor-site-nav" aria-label="Main navigation">
+        <a href="directory.html">Explore Events <i class="fas fa-chevron-down"></i></a>
+        <a href="directory.html">Find Vendors <i class="fas fa-chevron-down"></i></a>
+        <a href="home.html#how">How It Works <i class="fas fa-chevron-down"></i></a>
+        <a href="vendor-login.html">For Vendors <i class="fas fa-chevron-down"></i></a>
+    </nav>
+    <div class="vendor-site-actions">
+        <a href="directory.html" aria-label="Search vendors"><i class="fas fa-search"></i></a>
+        <a href="login.html">Login</a>
+        <a class="vendor-get-started" href="register.html">Get Started <i class="fas fa-arrow-right"></i></a>
     </div>
 </header>
 
-<div class="container">
+<div class="container vendor-page-shell">
+    <div class="vendor-breadcrumb"><a href="home.html">Home</a><i class="fas fa-chevron-right"></i><a href="directory.html">Vendors</a><i class="fas fa-chevron-right"></i><span id="vendorBreadcrumbName">Loading vendor...</span></div>
     <div id="vendorDetail"></div>
 
-    <!-- Booking Form -->
-    <div class="booking-form-card">
-        <div class="form-title"><i class="fas fa-calendar-alt"></i> Book This Vendor</div>
-        <div id="paymentPlan"></div>
-        
-        <div class="form-group">
-            <label>Your Full Name *</label>
-            <input type="text" id="userName" placeholder="Enter your full name">
-        </div>
-        <div class="form-group">
-            <label>Your Phone Number *</label>
-            <input type="tel" id="userPhone" placeholder="Enter your phone number">
-        </div>
-        <div class="form-group">
-            <label>Event Name</label>
-            <input type="text" id="eventName" placeholder="e.g., Wedding Reception, Birthday Party">
-        </div>
-        <div class="form-row">
-            <div class="form-group">
-                <label>Event Date *</label>
-                <input type="date" id="eventDate">
-            </div>
-            <div class="form-group">
-                <label>Event Time</label>
-                <select id="eventTime">
-                    <option>Morning (6am-12pm)</option>
-                    <option>Afternoon (12pm-6pm)</option>
-                    <option>Evening (6pm-12am)</option>
-                    <option>Full Day</option>
-                </select>
-            </div>
-        </div>
-        <div class="form-row">
-            <div class="form-group">
-                <label>Expected Guests</label>
-                <input type="number" id="guestCount" placeholder="Number of guests">
-            </div>
-            <div class="form-group">
-                <label>Event Type *</label>
-                <select id="eventType">
-                    <option>Wedding</option>
-                    <option>Corporate Event</option>
-                    <option>Birthday Party</option>
-                    <option>Concert</option>
-                    <option>Sports Event</option>
-                    <option>Other</option>
-                </select>
-            </div>
-        </div>
-        <div class="form-group">
-            <label>Event Location *</label>
-            <input type="text" id="eventLocation" placeholder="Full address with city, pincode">
-        </div>
-        <div class="form-group">
-            <label>Special Requests</label>
-            <textarea id="specialRequests" rows="2" placeholder="Any special requirements..."></textarea>
-        </div>
-        <div class="agent-id-field">
-            <label>Agent ID <span style="font-size:12px; color:#999;">(if referred by an agent)</span></label>
-            <input type="text" id="agentId" placeholder="Enter agent ID if any">
-            <div id="agentSuggestion" style="font-size:12px; color:var(--primary); margin-top:5px;"></div>
-        </div>
-        <div class="action-buttons">
-            <button id="callBtn" class="call-btn" style="display:none;"><i class="fas fa-phone-alt"></i> Call Agent</button>
-            <button class="book-btn" onclick="submitBooking()"><i class="fas fa-check-circle"></i> Book Now</button>
-        </div>
-    </div>
+    <div class="vendor-content-grid" id="vendorContentGrid" hidden>
+        <main class="vendor-main-column">
+            <section class="vendor-overview-section" id="vendorContent"></section>
 
-    <!-- Reviews Section -->
-    <div class="reviews-section">
-        <div class="section-title"><i class="fas fa-star"></i> Customer Reviews</div>
-        <div id="reviewsContainer">
-            <div class="loading-reviews">
-                <div class="spinner"></div>
-                <p>Loading reviews...</p>
+            <section class="reviews-section" id="reviewsSection">
+                <div class="vendor-section-heading">
+                    <div>
+                        <span class="vendor-eyebrow">Real experiences</span>
+                        <h2>What our clients say</h2>
+                    </div>
+                    <a href="#reviewsSection" class="vendor-text-link">View all reviews <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div id="reviewsContainer">
+                    <div class="loading-reviews">
+                        <div class="spinner"></div>
+                        <p>Loading reviews...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside class="booking-form-card" id="bookingCard">
+            <div class="booking-card-heading">
+                <span class="booking-icon"><i class="far fa-calendar-check"></i></span>
+                <div>
+                    <div class="form-title">Book your event</div>
+                    <p>Get a custom quote for your event</p>
+                </div>
             </div>
-        </div>
+            <div class="booking-price-hint" id="bookingPriceHint"></div>
+            <div id="paymentPlan"></div>
+            <div class="form-group">
+                <label for="userName">Your full name *</label>
+                <input type="text" id="userName" autocomplete="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="userPhone">Your phone number *</label>
+                <input type="tel" id="userPhone" autocomplete="tel" placeholder="Enter your phone number" required>
+            </div>
+            <div class="form-group">
+                <label for="eventName">Event name</label>
+                <input type="text" id="eventName" placeholder="Wedding reception, birthday party...">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="eventDate">Event date *</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventTime">Event time</label>
+                    <select id="eventTime">
+                        <option>Morning (6am-12pm)</option>
+                        <option>Afternoon (12pm-6pm)</option>
+                        <option>Evening (6pm-12am)</option>
+                        <option>Full Day</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="guestCount">Expected guests</label>
+                    <input type="number" id="guestCount" min="1" placeholder="Number of guests">
+                </div>
+                <div class="form-group">
+                    <label for="eventType">Event type *</label>
+                    <select id="eventType" required>
+                        <option>Wedding</option>
+                        <option>Corporate Event</option>
+                        <option>Birthday Party</option>
+                        <option>Concert</option>
+                        <option>Sports Event</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="eventLocation">Event location *</label>
+                <input type="text" id="eventLocation" autocomplete="street-address" placeholder="Full address with city, pincode" required>
+            </div>
+            <div class="form-group">
+                <label for="specialRequests">Special requests</label>
+                <textarea id="specialRequests" rows="2" placeholder="Any special requirements..."></textarea>
+            </div>
+            <div class="agent-id-field">
+                <label for="agentId">Agent ID <span>(if referred by an agent)</span></label>
+                <input type="text" id="agentId" placeholder="Enter agent ID if any">
+                <div id="agentSuggestion"></div>
+            </div>
+            <div class="action-buttons">
+                <button id="callBtn" class="call-btn" type="button" style="display:none;"><i class="fas fa-phone-alt"></i> Call Agent</button>
+                <button class="book-btn" type="button" onclick="submitBooking()"><i class="fas fa-paper-plane"></i> Request a quote</button>
+            </div>
+            <div class="booking-trust"><i class="fas fa-shield-alt"></i> No payment required to request a quote</div>
+        </aside>
     </div>
 </div>
 
@@ -982,49 +1956,184 @@
 
     function escapeHtml(str) {
         if (!str) return '';
-        return String(str).replace(/[&<>]/g, function(m) {
-            if (m === '&') return '&amp;';
-            if (m === '<') return '&lt;';
-            if (m === '>') return '&gt;';
-            return m;
-        });
+        return String(str).replace(/[&<>"']/g, character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[character]);
+    }
+
+    function safeHttpUrl(value) {
+        if (!value) return '';
+        try {
+            const url = new URL(String(value), window.location.origin);
+            return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+        } catch {
+            return '';
+        }
+    }
+
+    function listValues(value) {
+        if (Array.isArray(value)) return value.map(item => typeof item === 'string' ? item.trim() : '').filter(Boolean);
+        if (typeof value === 'string') return value.split(/[,\n]/).map(item => item.trim()).filter(Boolean);
+        return [];
+    }
+
+    function savedVendorIds() {
+        try {
+            const ids = JSON.parse(localStorage.getItem('stadiumconnect:saved-vendors') || '[]');
+            return Array.isArray(ids) ? ids : [];
+        } catch (error) {
+            console.error('Could not read saved vendors:', error);
+            return [];
+        }
+    }
+
+    function vendorFaqs() {
+        const faqs = currentVendor.faqs;
+        if (!Array.isArray(faqs)) {
+            return typeof faqs === 'string' ? faqs.split('\n').map(line => {
+                const [question, ...answer] = line.split('|');
+                return { question: question?.trim() || '', answer: answer.join('|').trim() };
+            }).filter(item => item.question) : [];
+        }
+        return faqs.map(item => typeof item === 'string'
+            ? { question: item, answer: '' }
+            : { question: item.question || item.q || '', answer: item.answer || item.a || '' })
+            .filter(item => item.question);
     }
 
     async function loadVendor() {
-        const vendorDoc = await getDoc(doc(db, 'vendors', vendorId));
-        if (vendorDoc.exists()) {
-            currentVendor = { id: vendorDoc.id, ...vendorDoc.data() };
-            currentPhotos = currentVendor.gallery || currentVendor.photos || [];
-            if (currentPhotos.length === 0 && currentVendor.imageUrl) currentPhotos = [currentVendor.imageUrl];
-            
-            if (currentVendor.city) {
-                cityAgent = await getAgentForCity(currentVendor.city);
+        const vendorDetail = document.getElementById('vendorDetail');
+        if (!vendorId) {
+            renderVendorError('Vendor not found', 'Choose a vendor from the directory to view their profile.');
+            return;
+        }
+
+        try {
+            const vendorDoc = await getDoc(doc(db, 'vendors', vendorId));
+            if (!vendorDoc.exists()) {
+                renderVendorError('Vendor not found', 'This vendor profile may have been removed or the link is incorrect.');
+                return;
             }
-            
+
+            currentVendor = { id: vendorDoc.id, ...vendorDoc.data() };
+            document.title = `${currentVendor.name || 'Vendor'} | StadiumConnect`;
+            currentPhotos = [...new Set([...(Array.isArray(currentVendor.gallery) ? currentVendor.gallery : []), ...(Array.isArray(currentVendor.photos) ? currentVendor.photos : [])])];
+            if (!currentPhotos.length && currentVendor.imageUrl) currentPhotos = [currentVendor.imageUrl];
+
+            if (currentVendor.city) cityAgent = await getAgentForCity(currentVendor.city);
+
+            await loadReviews();
             renderVendor();
             updatePaymentPlan();
             setupCallButton();
-            
+            document.getElementById('vendorContentGrid').hidden = false;
+            document.getElementById('vendorBreadcrumbName').textContent = currentVendor.name || 'Vendor';
+            document.getElementById('bookingPriceHint').textContent = currentVendor.priceRange
+                ? `Starting at ${currentVendor.priceRange}`
+                : 'Pricing is customized to your event.';
             if (cityAgent) {
-                document.getElementById('agentSuggestion').innerHTML = `💡 Agent ${cityAgent.name || 'Local Agent'} (${cityAgent.city}) will be assigned automatically.`;
+                document.getElementById('agentSuggestion').textContent = `A local agent (${cityAgent.name || cityAgent.city}) will be assigned automatically.`;
             }
-            
-            await loadReviews();
+        } catch (error) {
+            console.error('Error loading vendor profile:', error);
+            renderVendorError('Could not load this vendor', 'Please check your connection and try again.', true);
         }
+    }
+
+    function renderVendorError(title, message, retry = false) {
+        document.getElementById('vendorContentGrid').hidden = true;
+        document.getElementById('vendorBreadcrumbName').textContent = title;
+        document.getElementById('vendorDetail').innerHTML = `
+            <div class="vendor-page-error">
+                <h1>${escapeHtml(title)}</h1>
+                <p>${escapeHtml(message)}</p>
+                ${retry ? '<button class="vendor-action-button" type="button" onclick="location.reload()">Try again</button>' : ''}
+                <a class="vendor-text-link" href="directory.html">Browse vendors</a>
+            </div>
+        `;
     }
 
     function setupCallButton() {
         const callBtn = document.getElementById('callBtn');
         if (!callBtn) return;
-        
-        if (cityAgent && cityAgent.phone) {
-            callBtn.onclick = () => { window.location.href = `tel:${cityAgent.phone}`; };
-            callBtn.innerHTML = `<i class="fas fa-phone-alt"></i> Call ${cityAgent.name || 'Agent'} (${cityAgent.city})`;
+
+        const phone = cityAgent?.phone || currentVendor.agentPhone || currentVendor.phone;
+        if (phone) {
+            callBtn.onclick = () => { window.location.href = `tel:${String(phone).replace(/[^\d+]/g, '')}`; };
+            callBtn.innerHTML = `<i class="fas fa-phone-alt"></i> Call ${escapeHtml(cityAgent?.name || currentVendor.name || 'Vendor')}`;
             callBtn.style.display = 'flex';
         } else {
             callBtn.style.display = 'none';
         }
     }
+
+    window.scrollToBooking = () => {
+        document.getElementById('bookingCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('userName').focus({ preventScroll: true });
+    };
+
+    window.switchVendorTab = (tab) => {
+        const targets = {
+            overview: 'vendorOverviewSection',
+            gallery: 'vendorGallerySection',
+            services: 'vendorServicesSection',
+            reviews: 'reviewsSection',
+            faqs: 'vendorFaqSection',
+            contact: 'vendorContactSection'
+        };
+        document.querySelectorAll('[data-vendor-tab]').forEach(button => {
+            button.classList.toggle('active', button.dataset.vendorTab === tab);
+        });
+        const target = document.getElementById(targets[tab]);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    window.toggleVendorSave = (button) => {
+        try {
+            const saved = JSON.parse(localStorage.getItem('stadiumconnect:saved-vendors') || '[]');
+            const savedIds = Array.isArray(saved) ? saved : [];
+            const alreadySaved = savedIds.includes(currentVendor.id);
+            const nextIds = alreadySaved
+                ? savedIds.filter(id => id !== currentVendor.id)
+                : [...savedIds, currentVendor.id];
+            localStorage.setItem('stadiumconnect:saved-vendors', JSON.stringify(nextIds));
+            button.classList.toggle('is-saved', !alreadySaved);
+            button.innerHTML = `<i class="${alreadySaved ? 'far' : 'fas'} fa-heart"></i> ${alreadySaved ? 'Save' : 'Saved'}`;
+            showToast(alreadySaved ? 'Removed from your saved vendors.' : 'Vendor saved to this device.');
+        } catch (error) {
+            console.error('Could not save vendor:', error);
+            showToast('Could not save this vendor on your device.', true);
+        }
+    };
+
+    window.shareVendor = async () => {
+        const shareData = {
+            title: currentVendor.name || 'StadiumConnect vendor',
+            text: currentVendor.tagline || `View ${currentVendor.name || 'this vendor'} on StadiumConnect`,
+            url: window.location.href
+        };
+        try {
+            if (navigator.share) {
+                await navigator.share(shareData);
+                return;
+            }
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(shareData.url);
+                showToast('Vendor link copied to clipboard.');
+                return;
+            }
+            window.prompt('Copy this vendor link:', shareData.url);
+        } catch (error) {
+            if (error.name !== 'AbortError') {
+                console.error('Could not share vendor profile:', error);
+                showToast('Unable to share this vendor right now.', true);
+            }
+        }
+    };
 
     function getStars(rating) {
         if (!rating || rating === 0) return '☆☆☆☆☆';
@@ -1035,65 +2144,147 @@
     }
 
     function renderGallery() {
-        if (!currentPhotos.length) return '<div class="gallery-grid"><div style="background:rgba(255,255,255,0.05); padding:40px; text-align:center; border-radius:20px;">No photos yet</div></div>';
-        return `<div class="gallery-grid">${currentPhotos.slice(0,6).map((p,i)=>`<div class="gallery-item" onclick="openLightbox(${i})"><img src="${p}" onerror="this.src='https://via.placeholder.com/150'"></div>`).join('')}</div>`;
-    }
-
-    function renderAmenities() {
-        const amenities = currentVendor.amenities || [];
-        if (!amenities.length) return '';
-        return `
-            <div class="amenities-section">
-                <div class="section-title"><i class="fas fa-crown"></i> Amenities & Services</div>
-                <div class="amenities-grid">
-                    ${amenities.map(a => `<span class="amenity-tag"><i class="fas fa-check-circle"></i> ${escapeHtml(a)}</span>`).join('')}
-                </div>
-            </div>
-        `;
+        if (!currentPhotos.length) return '<div class="vendor-empty-state">Portfolio photos will appear here when the vendor adds them.</div>';
+        return currentPhotos.map((photo, index) => {
+            const url = safeHttpUrl(photo);
+            return url ? `<div class="gallery-item" onclick="openLightbox(${index})"><img src="${escapeHtml(url)}" alt="${escapeHtml(currentVendor.name || 'Vendor')} portfolio photo ${index + 1}" loading="lazy"></div>` : '';
+        }).join('');
     }
 
     function renderVendor() {
-        // Calculate average rating from actual reviews
-        const avgRating = reviews.length > 0 ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1) : null;
+        const average = reviews.length
+            ? reviews.reduce((sum, review) => sum + (Number(review.rating) || 0), 0) / reviews.length
+            : Number(currentVendor.rating) || 0;
+        const rating = average ? average.toFixed(1) : '';
         const reviewCount = reviews.length;
-        
+        const specialties = listValues(currentVendor.specialties);
+        const profileHighlights = listValues(currentVendor.highlights);
+        const highlights = profileHighlights.length ? profileHighlights : listValues(currentVendor.amenities);
+        const services = Array.isArray(currentVendor.services) ? currentVendor.services : [];
+        const faqs = vendorFaqs();
+        const location = currentVendor.location || currentVendor.city || '';
+        const coverPhoto = currentPhotos.find(photo => photo !== currentVendor.imageUrl);
+        const coverUrl = safeHttpUrl(currentVendor.coverImageUrl || coverPhoto || '');
+        const logoUrl = safeHttpUrl(currentVendor.imageUrl);
+        const publicPhone = currentVendor.phone || currentVendor.agentPhone || '';
+        const phoneLink = publicPhone.replace(/[^\d+]/g, '');
+        const websiteUrl = safeHttpUrl(currentVendor.website);
+        const instagramUrl = safeHttpUrl(currentVendor.instagram);
+        const whatsAppNumber = String(currentVendor.whatsapp || publicPhone).replace(/\D/g, '');
+        const savedIds = savedVendorIds();
+        const isSaved = savedIds.includes(currentVendor.id);
+
         document.getElementById('vendorDetail').innerHTML = `
-            <div class="vendor-card">
-                <div class="vendor-header">
-                    <img src="${currentVendor.imageUrl || 'https://via.placeholder.com/100'}" class="vendor-avatar" onerror="this.src='https://via.placeholder.com/100'">
-                    <div class="vendor-info">
-                        <h1>${escapeHtml(currentVendor.name || 'Vendor')}</h1>
-                        <div class="vendor-rating">
-                            ${avgRating ? `
-                                <div class="stars">${getStars(parseFloat(avgRating))}</div>
-                                <span class="rating-number">${avgRating}</span>
-                                <span class="review-count">(${reviewCount} review${reviewCount !== 1 ? 's' : ''})</span>
-                            ` : `
-                                <span class="review-count">No reviews yet</span>
-                            `}
+            <section class="vendor-detail-hero">
+                <div class="vendor-hero-top">
+                    <div class="vendor-hero-identity">
+                        <img class="vendor-hero-logo" src="${escapeHtml(logoUrl || 'web-logo.png')}" alt="${escapeHtml(currentVendor.name || 'Vendor')} logo">
+                        <div class="vendor-identity-copy">
+                            <div class="vendor-title-row">
+                                <h1>${escapeHtml(currentVendor.name || 'Vendor')}</h1>
+                                ${currentVendor.verified ? '<span class="vendor-verified"><i class="fas fa-check-circle"></i> Verified</span>' : ''}
+                            </div>
+                            <p class="vendor-tagline">${escapeHtml(currentVendor.tagline || currentVendor.description || 'Trusted event services for your special occasions')}</p>
+                            <div class="vendor-meta-row">
+                                ${rating ? `<span><i class="fas fa-star"></i> ${rating} <span>(${reviewCount || 'Rated'})</span></span>` : '<span><i class="fas fa-star"></i> New on StadiumConnect</span>'}
+                                ${currentVendor.happyClients ? `<span><i class="fas fa-users"></i> ${escapeHtml(Number(currentVendor.happyClients).toLocaleString('en-IN'))}+ events</span>` : ''}
+                                ${location ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(location)}</span>` : ''}
+                            </div>
+                            <div class="vendor-hero-actions">
+                                <button class="vendor-action-button" type="button" onclick="shareVendor()"><i class="fas fa-share-alt"></i> Share</button>
+                                <button class="vendor-action-button ${isSaved ? 'is-saved' : ''}" type="button" onclick="toggleVendorSave(this)"><i class="${isSaved ? 'fas' : 'far'} fa-heart"></i> ${isSaved ? 'Saved' : 'Save'}</button>
+                                <button class="vendor-action-button vendor-book-now" type="button" onclick="scrollToBooking()">Book now <i class="fas fa-arrow-right"></i></button>
+                            </div>
                         </div>
                     </div>
+                    <div class="vendor-cover">
+                        ${coverUrl ? `<img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(currentVendor.name || 'Vendor')} featured work" onerror="this.style.display='none'" fetchpriority="high">` : '<div class="vendor-cover-placeholder"><i class="fas fa-images"></i></div>'}
+                    </div>
                 </div>
-                <div class="info-section">
-                    <div class="info-row"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(currentVendor.location || currentVendor.city || 'Location')}</div>
-                    <div class="info-row"><i class="fas fa-briefcase"></i> ${escapeHtml(currentVendor.experience || 'Experienced vendor')}</div>
-                    <div class="info-row"><i class="fas fa-tag"></i> ${escapeHtml(currentVendor.category || 'Category')}</div>
+                <div class="vendor-hero-footer">
+                    <div class="vendor-specialties">
+                        ${[currentVendor.category, ...specialties].filter(Boolean).slice(0, 5).map(label => `<span class="vendor-specialty-chip">${escapeHtml(label)}</span>`).join('')}
+                        ${specialties.length > 5 ? `<span class="vendor-specialty-chip">+${specialties.length - 5} more</span>` : ''}
+                    </div>
+                    <strong>${escapeHtml(currentVendor.priceRange || 'Request a custom quote')}</strong>
                 </div>
-                ${renderAmenities()}
-                <div class="price-box">
-                    <span>Price Range</span>
-                    <span class="price-value">${currentVendor.priceRange || 'Contact for price'}</span>
+            </section>
+            <nav class="vendor-tabs" aria-label="Vendor profile sections">
+                <button class="vendor-tab active" type="button" data-vendor-tab="overview" onclick="switchVendorTab('overview')"><i class="fas fa-home"></i> Overview</button>
+                <button class="vendor-tab" type="button" data-vendor-tab="gallery" onclick="switchVendorTab('gallery')"><i class="far fa-images"></i> Gallery</button>
+                <button class="vendor-tab" type="button" data-vendor-tab="services" onclick="switchVendorTab('services')"><i class="fas fa-th-large"></i> Services</button>
+                <button class="vendor-tab" type="button" data-vendor-tab="reviews" onclick="switchVendorTab('reviews')"><i class="fas fa-star"></i> Reviews</button>
+                ${faqs.length ? `<button class="vendor-tab" type="button" data-vendor-tab="faqs" onclick="switchVendorTab('faqs')"><i class="far fa-question-circle"></i> FAQs</button>` : ''}
+                <button class="vendor-tab" type="button" data-vendor-tab="contact" onclick="switchVendorTab('contact')"><i class="fas fa-phone"></i> Contact</button>
+            </nav>
+        `;
+
+        const galleryPhotos = currentPhotos.length
+            ? `<div class="vendor-gallery-preview">${currentPhotos.slice(0, 3).map((photo, index) => {
+                const url = safeHttpUrl(photo);
+                return url ? `<div class="gallery-item" onclick="openLightbox(${index})"><img src="${escapeHtml(url)}" alt="${escapeHtml(currentVendor.name || 'Vendor')} work ${index + 1}" loading="lazy"></div>` : '';
+            }).join('')}<button class="vendor-action-button vendor-gallery-link" type="button" onclick="switchVendorTab('gallery')">View full gallery <i class="fas fa-arrow-right"></i></button></div>`
+            : '<div class="vendor-empty-state">Portfolio photos will appear here when the vendor adds them.</div>';
+        const contactLinks = [
+            phoneLink ? `<a href="tel:${escapeHtml(phoneLink)}"><i class="fas fa-phone"></i> Call</a>` : '',
+            currentVendor.email ? `<a href="mailto:${escapeHtml(currentVendor.email)}"><i class="fas fa-envelope"></i> Email</a>` : '',
+            whatsAppNumber ? `<a href="https://wa.me/${escapeHtml(whatsAppNumber)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : '',
+            websiteUrl ? `<a href="${escapeHtml(websiteUrl)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i> Website</a>` : '',
+            instagramUrl ? `<a href="${escapeHtml(instagramUrl)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> Instagram</a>` : ''
+        ].filter(Boolean);
+
+        document.getElementById('vendorContent').innerHTML = `
+            <section class="vendor-about-section vendor-subsection" id="vendorOverviewSection">
+                <div class="vendor-section-heading">
+                    <div><span class="vendor-eyebrow">Meet your event partner</span><h2>About ${escapeHtml(currentVendor.name || 'this vendor')}</h2></div>
                 </div>
-                <div class="gallery-section">
-                    <div class="section-title"><i class="fas fa-images"></i> Gallery</div>
-                    ${renderGallery()}
+                <div class="vendor-about-grid">
+                    <div>
+                        <p class="vendor-description">${escapeHtml(currentVendor.description || currentVendor.tagline || 'Contact this vendor to learn more about their services and experience.')}</p>
+                        ${highlights.length ? `<div class="vendor-highlights">${highlights.map(item => `<div class="vendor-highlight"><i class="fas fa-check-circle"></i><span>${escapeHtml(item)}</span></div>`).join('')}</div>` : ''}
+                    </div>
+                    <div class="vendor-gallery-preview-wrap">
+                        ${galleryPhotos}
+                    </div>
                 </div>
+                <div class="vendor-stat-strip">
+                    <div class="vendor-stat"><i class="far fa-gem"></i><div><strong>${currentVendor.happyClients ? `${escapeHtml(Number(currentVendor.happyClients).toLocaleString('en-IN'))}+` : 'Trusted'}</strong><span>Happy clients</span></div></div>
+                    <div class="vendor-stat"><i class="fas fa-star"></i><div><strong>${rating || 'New'}/5</strong><span>Customer rating</span></div></div>
+                    <div class="vendor-stat"><i class="fas fa-briefcase"></i><div><strong>${escapeHtml(currentVendor.experience || 'Experienced')}</strong><span>Industry experience</span></div></div>
+                    <div class="vendor-stat"><i class="fas fa-map-marker-alt"></i><div><strong>${escapeHtml(currentVendor.city || 'Local')}</strong><span>Service area</span></div></div>
+                </div>
+            </section>
+            <section class="vendor-subsection" id="vendorGallerySection">
+                <div class="vendor-section-heading"><div><span class="vendor-eyebrow">Selected work</span><h2>Gallery</h2></div></div>
+                <div class="vendor-full-gallery">${renderGallery()}</div>
+            </section>
+            <section class="vendor-subsection" id="vendorServicesSection">
+                <div class="vendor-section-heading"><div><span class="vendor-eyebrow">What they offer</span><h2>Services & packages</h2></div></div>
+                ${services.length ? `<div class="vendor-service-grid">${services.map(service => `
+                    <article class="vendor-service-card">
+                        <h3>${escapeHtml(service.name || service.title || 'Service')}</h3>
+                        ${service.description ? `<p>${escapeHtml(service.description)}</p>` : ''}
+                        ${service.price ? `<span class="vendor-service-price">${escapeHtml(service.price)}</span>` : ''}
+                    </article>
+                `).join('')}</div>` : `<div class="vendor-service-card"><h3>${escapeHtml(currentVendor.category || 'Event service')}</h3><p>${escapeHtml(currentVendor.description || 'Request a custom quote to discuss services for your event.')}</p>${currentVendor.priceRange ? `<span class="vendor-service-price">${escapeHtml(currentVendor.priceRange)}</span>` : ''}</div>`}
+            </section>
+            ${faqs.length ? `<section class="vendor-subsection" id="vendorFaqSection"><div class="vendor-section-heading"><div><span class="vendor-eyebrow">Need to know</span><h2>Frequently asked questions</h2></div></div><div class="vendor-faq-list">${faqs.map(faq => `<details><summary>${escapeHtml(faq.question)}</summary><p>${escapeHtml(faq.answer || 'Please contact the vendor for details.')}</p></details>`).join('')}</div></section>` : ''}
+            <section class="vendor-subsection" id="vendorContactSection">
+                <div class="vendor-section-heading"><div><span class="vendor-eyebrow">Let's plan together</span><h2>Contact ${escapeHtml(currentVendor.name || 'the vendor')}</h2></div></div>
+                <div class="vendor-contact-card">
+                    <div><strong>${escapeHtml(currentVendor.city || 'Serving your area')}</strong><p class="vendor-description">${escapeHtml(currentVendor.serviceArea || currentVendor.location || currentVendor.city || 'Contact the vendor to confirm service availability.')}</p></div>
+                    <div class="vendor-contact-links">${contactLinks.join('') || '<span class="vendor-description">Use the quote form to request a callback.</span>'}</div>
+                </div>
+            </section>
+            <div class="vendor-promo">
+                <div><h3>Make your event unforgettable</h3><p>Tell ${escapeHtml(currentVendor.name || 'this vendor')} what you have in mind and get a custom quote.</p></div>
+                <button type="button" onclick="scrollToBooking()">Request a quote <i class="fas fa-arrow-right"></i></button>
             </div>
         `;
     }
 
     function updatePaymentPlan() {
-        const isDecorator = currentVendor.category === 'decorator' || currentVendor.category === 'Decorator';
+        const isDecorator = String(currentVendor.category || '').toLowerCase().includes('decorator');
         const planDiv = document.getElementById('paymentPlan');
         
         if (isDecorator) {
@@ -1218,8 +2409,11 @@
     if (vendorId) {
         loadVendor();
     } else {
-        document.getElementById('vendorDetail').innerHTML = '<div style="text-align:center; padding:40px;">Vendor not found</div>';
+        renderVendorError('Vendor not found', 'Choose a vendor from the directory to view their profile.');
     }
+
+    document.getElementById('eventDate').min = new Date().toISOString().slice(0, 10);
 </script>
+<script type="module" src="site-auth-ui.js"></script>
 </body>
 </html>
