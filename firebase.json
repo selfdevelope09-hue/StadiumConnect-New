@@ -13,10 +13,11 @@
       "mobile/**",
       "api/**"
     ],
-    "rewrites": [
+    "redirects": [
       {
         "source": "/",
-        "destination": "/home.html"
+        "destination": "/home.html",
+        "type": 302
       }
     ]
   }
