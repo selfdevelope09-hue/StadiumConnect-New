@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="ui-overhaul.css">
     <style>
         :root {
             --ink: #102b56;
@@ -149,7 +150,7 @@
             letter-spacing: -4px;
             font-weight: 800;
         }
-        .hero h1 .blue { color: #1649a8; }
+        .hero h1 .blue { color: #1649a8; display: block; }
         .hero h1 .bright { color: var(--blue); display: block; }
         .hero-copy p {
             margin: 0 0 24px;
@@ -161,7 +162,7 @@
         }
         .search-bar {
             display: grid;
-            grid-template-columns: 1.35fr 1fr 150px;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 150px;
             align-items: center;
             width: 650px;
             max-width: 100%;
@@ -196,6 +197,27 @@
             background: transparent;
             font-size: 13px;
             font-weight: 700;
+        }
+        .detect-location {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            border: 1px solid #dfe7f1;
+            border-radius: 9px;
+            background: #f7faff;
+            color: #174fa5;
+        }
+        .detect-location:hover { background: #edf4fe; }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
         .search-submit {
             height: 48px;
@@ -300,6 +322,33 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 16px;
         }
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 26px;
+            border: 1px dashed #cbd9ed;
+            border-radius: 12px;
+            background: #f8faff;
+            color: #647996;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .package-card {
+            min-height: 150px;
+            padding: 18px;
+            border: 1px solid #edf1f6;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 7px 18px rgba(24, 54, 91, .08);
+        }
+        .package-card h3 { margin: 0 0 8px; font-size: 15px; }
+        .package-card p { margin: 6px 0; color: #71829b; font-size: 12px; line-height: 1.5; }
+        .package-card strong { display: block; margin-top: 12px; color: #174fa5; }
+        .package-card a { display: inline-block; margin-top: 12px; color: #1c64d8; font-size: 11px; font-weight: 800; }
         .vendor-card {
             border: 1px solid #edf1f6;
             border-radius: 12px;
@@ -509,7 +558,7 @@
             .hero { grid-template-columns: 1fr; padding: 30px 16px 16px; }
             .hero h1 { font-size: 44px; letter-spacing: -3px; }
             .hero-copy p { font-size: 14px; }
-            .search-bar { width: 100%; height: auto; grid-template-columns: 1fr 1fr; padding: 8px; }
+            .search-bar { width: 100%; height: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 8px; }
             .search-field { border-right: 0; }
             .search-submit { grid-column: 1 / -1; margin: 4px 0 0; }
             .hero-visual { height: 220px; margin-top: 22px; }
@@ -519,6 +568,7 @@
             .container { padding: 0 16px; }
             .service-grid { grid-template-columns: repeat(3, 1fr); }
             .vendor-grid { grid-template-columns: 1fr; }
+            .packages-grid { grid-template-columns: 1fr; }
             .benefits { grid-template-columns: 1fr; padding: 10px 0; }
             .benefit { border-right: 0; border-bottom: 1px solid var(--line); padding: 10px; }
             .benefit:last-child { border-bottom: 0; }
@@ -537,6 +587,9 @@
             .hero h1 { font-size: 38px; }
             .search-bar { grid-template-columns: 1fr; }
             .search-field { border-bottom: 1px solid var(--line); }
+            .search-field:first-child { grid-column: 1 / -1; }
+            .search-bar .search-field:nth-child(2) { grid-column: 1 / -1; }
+            .search-submit { grid-column: 1 / -1; }
             .service-grid { grid-template-columns: repeat(2, 1fr); }
             .cta { display: block; }
             .cta-button { margin-top: 14px; }
@@ -557,16 +610,22 @@
                     <a href="directory.html">All Vendors</a>
                     <a href="#services">Services</a>
                     <a href="#vendors">Popular Vendors</a>
+                    <a href="directory.html?category=stadium">Stadiums &amp; venues</a>
+                    <a href="#packages">Event packages</a>
+                    <a href="bookings.html">My bookings</a>
+                    <a href="wishlist.html">Saved vendors</a>
                 </div>
             </div>
             <a href="directory.html">Find Vendors</a>
             <a href="#how">How it Works</a>
+            <a href="event-planner.html">Plan an Event</a>
             <div class="nav-item">
                 <button type="button" class="nav-toggle">For Vendors <i class="fa-solid fa-chevron-down"></i></button>
                 <div class="dropdown">
                     <a href="vendor-login.html">Vendor Login</a>
                     <a href="register.html">Join as Vendor</a>
                     <a href="vendor-dashboard.html">Vendor Dashboard</a>
+                    <a href="vendor-management.html">Manage Vendor Profile</a>
                 </div>
             </div>
         </nav>
@@ -590,6 +649,7 @@
                             <label for="locationInput">Where is your event?</label>
                             <input id="locationInput" value="Nagpur, Maharashtra" aria-label="Event location">
                         </div>
+                        <button class="detect-location" id="detectLocationBtn" type="button" aria-label="Detect my location" title="Use my current location"><i class="fa-solid fa-location-crosshairs"></i></button>
                     </div>
                     <div class="search-field">
                         <i class="fa-solid fa-calendar-days"></i>
@@ -605,6 +665,7 @@
                     </div>
                     <button class="search-submit" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Explore Vendors</button>
                 </form>
+                <span class="sr-only" id="locationFeedback" role="status" aria-live="polite"></span>
             </div>
             <div class="hero-visual">
                 <img class="main-image" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=85" alt="Elegant outdoor celebration">
@@ -634,37 +695,18 @@
                     <h2 class="title">Popular vendors near you</h2>
                     <button class="view-link" onclick="location.href='directory.html'">View all vendors <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
-                <div class="vendor-grid">
-                    <article class="vendor-card">
-                        <div class="vendor-image-wrap">
-                            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=82" alt="The Grand Palace">
-                            <span class="rating"><i class="fa-solid fa-star"></i> 4.8 (1.3k reviews)</span>
-                        </div>
-                        <div class="vendor-body">
-                            <div class="vendor-row"><div><h3 class="vendor-name">The Grand Palace</h3><div class="vendor-location">Banquet Hall • Nagpur</div></div><div class="vendor-price">Starting from<strong>₹1,50,000</strong></div></div>
-                            <div class="vendor-bottom"><span class="distance"><i class="fa-solid fa-location-dot"></i> 2.5 km away</span><button class="profile-button" onclick="location.href='vendor-detail.html?id=grand-palace'">View Profile <i class="fa-solid fa-arrow-right"></i></button></div>
-                        </div>
-                    </article>
-                    <article class="vendor-card">
-                        <div class="vendor-image-wrap">
-                            <img src="https://images.unsplash.com/photo-1507501336603-6e31db2be093?auto=format&fit=crop&w=700&q=82" alt="Bloom & Bliss Decor">
-                            <span class="rating"><i class="fa-solid fa-star"></i> 4.7 (856 reviews)</span>
-                        </div>
-                        <div class="vendor-body">
-                            <div class="vendor-row"><div><h3 class="vendor-name">Bloom &amp; Bliss Decor</h3><div class="vendor-location">Decorators • Nagpur</div></div><div class="vendor-price">Starting from<strong>₹25,000</strong></div></div>
-                            <div class="vendor-bottom"><span class="distance"><i class="fa-solid fa-location-dot"></i> 3.1 km away</span><button class="profile-button" onclick="location.href='vendor-detail.html?id=bloom-bliss'">View Profile <i class="fa-solid fa-arrow-right"></i></button></div>
-                        </div>
-                    </article>
-                    <article class="vendor-card">
-                        <div class="vendor-image-wrap">
-                            <img src="https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?auto=format&fit=crop&w=700&q=82" alt="LensCraft Studio">
-                            <span class="rating"><i class="fa-solid fa-star"></i> 4.9 (2.1k reviews)</span>
-                        </div>
-                        <div class="vendor-body">
-                            <div class="vendor-row"><div><h3 class="vendor-name">LensCraft Studio</h3><div class="vendor-location">Photographers • Nagpur</div></div><div class="vendor-price">Starting from<strong>₹15,000</strong></div></div>
-                            <div class="vendor-bottom"><span class="distance"><i class="fa-solid fa-location-dot"></i> 1.8 km away</span><button class="profile-button" onclick="location.href='vendor-detail.html?id=lenscraft'">View Profile <i class="fa-solid fa-arrow-right"></i></button></div>
-                        </div>
-                    </article>
+                <div class="vendor-grid" id="nearbyVendors">
+                    <div class="empty-state">Loading event professionals near you…</div>
+                </div>
+            </section>
+
+            <section class="section" id="packages">
+                <div class="section-heading">
+                    <h2 class="title">Curated event packages</h2>
+                    <button class="view-link" onclick="location.href='event-planner.html'">Plan your event <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="packages-grid" id="packagesGrid">
+                    <div class="empty-state">Loading available packages…</div>
                 </div>
             </section>
         </div>
@@ -703,7 +745,198 @@
 
     <div class="toast" id="toast"></div>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { collection, getDocs, getFirestore } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAzorBcavy3e12mTbGKgUud-Mm-TxnnZIM",
+            authDomain: "stadiumconnect-8fecb.firebaseapp.com",
+            projectId: "stadiumconnect-8fecb",
+            storageBucket: "stadiumconnect-8fecb.firebasestorage.app",
+            messagingSenderId: "458108198578",
+            appId: "1:458108198578:web:83d83646f0e24e718b73ab"
+        };
+        const db = getFirestore(initializeApp(firebaseConfig));
+        const vendorGrid = document.getElementById("nearbyVendors");
+        const packageGrid = document.getElementById("packagesGrid");
+        let vendors = [];
+        let currentCoordinates = null;
+        const savedLocation = sessionStorage.getItem("stadiumconnect.location");
+        if (savedLocation) document.getElementById("locationInput").value = savedLocation;
+
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            })[character]);
+        }
+
+        function normalize(value) {
+            return String(value ?? "").trim().toLocaleLowerCase();
+        }
+
+        function imageFor(vendor) {
+            const image = [vendor.coverImage, vendor.bannerUrl, vendor.imageUrl, vendor.photoUrl, vendor.logoUrl, vendor.logo, vendor.image]
+                .find((value) => typeof value === "string" && /^https?:\/\//i.test(value));
+            return image || "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80";
+        }
+
+        function vendorCoordinates(vendor) {
+            const point = vendor.coordinates || vendor.geoPoint || vendor.locationCoordinates || vendor.location;
+            const latitude = Number(vendor.latitude ?? vendor.lat ?? point?.latitude ?? point?.lat);
+            const longitude = Number(vendor.longitude ?? vendor.lng ?? point?.longitude ?? point?.lng);
+            return Number.isFinite(latitude) && Number.isFinite(longitude) ? { latitude, longitude } : null;
+        }
+
+        function distanceKm(from, to) {
+            const radians = (degrees) => degrees * Math.PI / 180;
+            const lat = radians(to.latitude - from.latitude);
+            const lon = radians(to.longitude - from.longitude);
+            const a = Math.sin(lat / 2) ** 2
+                + Math.cos(radians(from.latitude)) * Math.cos(radians(to.latitude)) * Math.sin(lon / 2) ** 2;
+            return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            document.getElementById("locationFeedback").textContent = message;
+            window.setTimeout(() => toast.classList.remove("show"), 4200);
+        }
+
+        function renderVendors() {
+            const requestedCity = normalize(document.getElementById("locationInput").value);
+            let matches = vendors.map((vendor) => {
+                const coordinates = vendorCoordinates(vendor);
+                const distance = currentCoordinates && coordinates ? distanceKm(currentCoordinates, coordinates) : null;
+                const city = vendor.city || vendor.address?.city || "";
+                const inCity = requestedCity && normalize(city).includes(requestedCity.split(",")[0]);
+                return { ...vendor, _distanceKm: distance, _inCity: inCity };
+            }).filter((vendor) => {
+                if (currentCoordinates) {
+                    if (vendor._distanceKm !== null) return vendor._distanceKm <= 50;
+                    return Boolean(vendor._inCity);
+                }
+                return !requestedCity || vendor._inCity;
+            });
+
+            if (currentCoordinates && matches.some((vendor) => vendor._distanceKm !== null)) {
+                matches.sort((a, b) => (a._distanceKm ?? Infinity) - (b._distanceKm ?? Infinity));
+            }
+
+            if (!matches.length) {
+                vendorGrid.innerHTML = `<div class="empty-state">No vendors are listed for <strong>${escapeHtml(document.getElementById("locationInput").value)}</strong> yet. Try another city or browse the full <a href="directory.html">vendor directory</a>.</div>`;
+                return;
+            }
+
+            vendorGrid.innerHTML = matches.map((vendor) => {
+                const id = encodeURIComponent(vendor.id);
+                const name = vendor.name || vendor.businessName || vendor.vendorName || "Event professional";
+                const category = vendor.category || vendor.serviceType || "Event services";
+                const city = vendor.city || vendor.address?.city || "Location not listed";
+                const price = vendor.priceRange || vendor.startingPrice || vendor.basePrice;
+                const priceText = typeof price === "number" ? `₹${price.toLocaleString("en-IN")}` : (price || "Contact for price");
+                const distance = vendor._distanceKm === null ? "" : `<span class="distance"><i class="fa-solid fa-location-dot"></i> ${vendor._distanceKm.toFixed(1)} km away</span>`;
+                const rating = Number(vendor.rating);
+                return `<article class="vendor-card">
+                    <div class="vendor-image-wrap">
+                        <img src="${escapeHtml(imageFor(vendor))}" alt="${escapeHtml(name)}" loading="lazy">
+                        ${Number.isFinite(rating) ? `<span class="rating"><i class="fa-solid fa-star"></i> ${rating.toFixed(1)}</span>` : ""}
+                    </div>
+                    <div class="vendor-body">
+                        <div class="vendor-row"><div><h3 class="vendor-name">${escapeHtml(name)}</h3><div class="vendor-location">${escapeHtml(category)} • ${escapeHtml(city)}</div></div><div class="vendor-price">Starting from<strong>${escapeHtml(priceText)}</strong></div></div>
+                        <div class="vendor-bottom">${distance}<button class="profile-button" type="button" onclick="location.href='vendor-detail.html?id=${id}'">View Profile <i class="fa-solid fa-arrow-right"></i></button></div>
+                    </div>
+                </article>`;
+            }).join("");
+        }
+
+        async function reverseGeocode({ latitude, longitude }) {
+            const url = new URL("https://nominatim.openstreetmap.org/reverse");
+            url.search = new URLSearchParams({ format: "jsonv2", zoom: "10", lat: String(latitude), lon: String(longitude) });
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`Location lookup failed (${response.status})`);
+            const result = await response.json();
+            const address = result.address || {};
+            const city = address.city || address.town || address.village || address.suburb || address.county;
+            if (!city) throw new Error("Could not identify your city. Enter it manually.");
+            return [city, address.state].filter(Boolean).join(", ");
+        }
+
+        async function detectLocation() {
+            if (!navigator.geolocation) {
+                showToast("Location detection is not supported by this browser. Enter your city instead.");
+                return;
+            }
+            const button = document.getElementById("detectLocationBtn");
+            button.disabled = true;
+            button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+            showToast("Allow location access in your browser to find nearby vendors.");
+            navigator.geolocation.getCurrentPosition(async ({ coords }) => {
+                currentCoordinates = { latitude: coords.latitude, longitude: coords.longitude };
+                try {
+                    const city = await reverseGeocode(currentCoordinates);
+                    document.getElementById("locationInput").value = city;
+                    sessionStorage.setItem("stadiumconnect.location", city);
+                    renderVendors();
+                    showToast(`Location found: ${city}. Showing vendors within 50 km where location data is available.`);
+                } catch (error) {
+                    renderVendors();
+                    showToast(`${error.message} Nearby results use vendor city/location data when available.`);
+                } finally {
+                    button.disabled = false;
+                    button.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i>';
+                }
+            }, (error) => {
+                button.disabled = false;
+                button.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i>';
+                const message = error.code === error.PERMISSION_DENIED
+                    ? "Location permission was denied. Allow location access in browser settings or enter your city."
+                    : error.code === error.TIMEOUT
+                        ? "Location request timed out. Please try again or enter your city."
+                        : "Could not detect your location. Please enter your city.";
+                showToast(message);
+            }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+        }
+
+        async function loadHomeData() {
+            vendorGrid.innerHTML = '<div class="empty-state">Loading event professionals…</div>';
+            packageGrid.innerHTML = '<div class="empty-state">Loading available packages…</div>';
+            const [vendorResult, packageResult] = await Promise.allSettled([
+                getDocs(collection(db, "vendors")),
+                getDocs(collection(db, "packages"))
+            ]);
+
+            if (vendorResult.status === "fulfilled") {
+                vendors = vendorResult.value.docs
+                    .map((snapshot) => ({ id: snapshot.id, ...snapshot.data() }))
+                    .filter((vendor) => vendor.deleted !== true && vendor.isActive !== false);
+                renderVendors();
+            } else {
+                console.error("Could not load vendors for the homepage:", vendorResult.reason);
+                vendorGrid.innerHTML = '<div class="empty-state">We couldn’t load vendors right now. Please try the <a href="directory.html">full directory</a> again shortly.</div>';
+                showToast("Could not load nearby vendors. Please check your connection and try again.");
+            }
+
+            if (packageResult.status === "fulfilled") {
+                const packages = packageResult.value.docs
+                    .map((snapshot) => ({ id: snapshot.id, ...snapshot.data() }))
+                    .filter((item) => item.deleted !== true && item.isActive !== false);
+                packageGrid.innerHTML = packages.length ? packages.map((item) => `
+                    <article class="package-card">
+                        <h3>${escapeHtml(item.name || "Curated event package")}</h3>
+                        <p>${escapeHtml([item.city, item.eventType, item.guestRange].filter(Boolean).join(" • ") || item.description || "A curated collection of event services.")}</p>
+                        ${item.totalPrice ? `<strong>₹${Number(item.totalPrice).toLocaleString("en-IN")}</strong>` : ""}
+                        <a href="package-detail.html?id=${encodeURIComponent(item.id)}">View package <i class="fa-solid fa-arrow-right"></i></a>
+                    </article>
+                `).join("") : '<div class="empty-state">No packages are published yet. Browse vendors or plan an event with our event planner.</div>';
+            } else {
+                console.error("Could not load event packages for the homepage:", packageResult.reason);
+                packageGrid.innerHTML = '<div class="empty-state">Packages are temporarily unavailable. Browse <a href="directory.html">event vendors</a> or use the <a href="event-planner.html">event planner</a>.</div>';
+            }
+        }
+
         document.querySelectorAll(".nav-toggle").forEach((toggle) => {
             toggle.addEventListener("click", (event) => {
                 event.stopPropagation();
@@ -724,22 +957,23 @@
             document.getElementById("locationInput").focus();
             document.querySelector(".hero").scrollIntoView({ behavior: "smooth" });
         });
+        document.getElementById("detectLocationBtn").addEventListener("click", detectLocation);
+        document.getElementById("locationInput").addEventListener("input", () => {
+            currentCoordinates = null;
+            renderVendors();
+        });
         document.getElementById("vendorSearch").addEventListener("submit", (event) => {
             event.preventDefault();
-            const location = document.getElementById("locationInput").value.trim();
+            const locationValue = document.getElementById("locationInput").value.trim();
             const type = document.getElementById("eventType").value;
-            if (!location) {
+            if (!locationValue) {
                 showToast("Please enter your event location");
                 return;
             }
-            location.href = `directory.html?location=${encodeURIComponent(location)}&event=${encodeURIComponent(type)}`;
+            window.location.href = `directory.html?location=${encodeURIComponent(locationValue)}&event=${encodeURIComponent(type)}`;
         });
-        function showToast(message) {
-            const toast = document.getElementById("toast");
-            toast.textContent = message;
-            toast.classList.add("show");
-            setTimeout(() => toast.classList.remove("show"), 2400);
-        }
+        document.getElementById("eventType").addEventListener("change", renderVendors);
+        loadHomeData();
     </script>
 </body>
 </html>

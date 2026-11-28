@@ -687,6 +687,7 @@
         <a href="register.html">Register</a>
     </div>
 </header>
+<div class="location-notice" id="locationNotice" role="status" aria-live="polite" hidden></div>
 
 <section class="hero">
     <h1>Find Perfect Vendors & Stadiums</h1>
@@ -1082,13 +1083,60 @@
     window.openStadium = (id) => { window.location.href = `stadium-booking.html?id=${id}`; };
     window.openVendor = (id) => { window.location.href = `vendor-detail.html?id=${id}`; };
     window.detectLocation = () => {
-        if (navigator.geolocation) {
-            document.getElementById('locationText').innerHTML = '📍 Detecting...';
-            navigator.geolocation.getCurrentPosition(() => {
-                document.getElementById('locationText').innerHTML = '📍 Location Detected';
-                setTimeout(() => { if(confirm('Show vendors near your location?')) window.location.href = `directory.html`; }, 500);
-            }, () => { document.getElementById('locationText').innerHTML = '📍 Detect Location'; alert('Please allow location access'); });
+        const label = document.getElementById('locationText');
+        const notice = document.getElementById('locationNotice');
+        const announce = (message) => {
+            notice.textContent = message;
+            notice.hidden = false;
+            window.clearTimeout(window.locationNoticeTimer);
+            window.locationNoticeTimer = window.setTimeout(() => { notice.hidden = true; }, 5000);
+        };
+        if (!navigator.geolocation) {
+            announce('Location detection is not supported by this browser. Search for a city instead.');
+            return;
         }
+
+        label.textContent = 'Requesting location…';
+        announce('Allow location access in your browser to find vendors in your area.');
+        navigator.geolocation.getCurrentPosition(async ({ coords }) => {
+            try {
+                const url = new URL('https://nominatim.openstreetmap.org/reverse');
+                url.search = new URLSearchParams({
+                    format: 'jsonv2',
+                    zoom: '10',
+                    lat: String(coords.latitude),
+                    lon: String(coords.longitude)
+                });
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`City lookup failed (${response.status})`);
+                const data = await response.json();
+                const address = data.address || {};
+                const city = address.city || address.town || address.village || address.suburb || address.county;
+                if (!city) throw new Error('Could not identify your city. Please search by city name.');
+                const location = [city, address.state].filter(Boolean).join(', ');
+                sessionStorage.setItem('stadiumconnect.location', location);
+                label.textContent = `📍 ${location}`;
+                const count = [...allVendors, ...allStadiums].filter((vendor) =>
+                    String(vendor.city || '').toLocaleLowerCase().includes(city.toLocaleLowerCase())
+                ).length;
+                searchByCity(city);
+                announce(count
+                    ? `Showing ${count} vendor${count === 1 ? '' : 's'} listed in ${city}.`
+                    : `No vendors are listed in ${city} yet. Try another city or browse all vendors.`);
+            } catch (error) {
+                console.error('Could not resolve detected location:', error);
+                label.textContent = '📍 Search by city';
+                announce(error.message || 'Could not resolve your city. Please enter it in search.');
+            }
+        }, (error) => {
+            label.textContent = '📍 Detect Location';
+            const message = error.code === error.PERMISSION_DENIED
+                ? 'Location permission was denied. Allow location access in browser settings or search by city.'
+                : error.code === error.TIMEOUT
+                    ? 'Location request timed out. Please try again or search by city.'
+                    : 'Could not detect your location. Please search by city.';
+            announce(message);
+        }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
     };
 
     document.querySelectorAll('.category-tab').forEach(tab => {
@@ -1101,7 +1149,19 @@
         });
     });
 
-    loadData();
+    loadData().then(() => {
+        const params = new URLSearchParams(window.location.search);
+        const city = params.get('location');
+        const category = params.get('category');
+        if (city) {
+            document.getElementById('searchInput').value = city;
+            searchByCity(city.split(',')[0]);
+        } else if (category) {
+            const categoryTerm = /venue/i.test(category) ? 'stadium' : category;
+            document.getElementById('searchInput').value = categoryTerm;
+            performSearch();
+        }
+    });
 </script>
 </body>
 </html>
