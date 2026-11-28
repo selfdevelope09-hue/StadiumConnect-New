@@ -669,11 +669,438 @@
             .cities-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-content { grid-template-columns: 1fr; text-align: center; }
         }
+
+        body.category-mode {
+            background: #f5f8fe !important;
+            color: #102b56 !important;
+            overflow-x: hidden;
+        }
+        body.category-mode > .bg-animation,
+        body.category-mode > .header,
+        body.category-mode > .hero,
+        body.category-mode > .search-premium,
+        body.category-mode > .stats-container,
+        body.category-mode > .section-container,
+        body.category-mode > .results-section,
+        body.category-mode > .footer-premium {
+            display: none !important;
+        }
+        #categoryLanding[hidden] { display: none !important; }
+        .category-header {
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            padding: 0 clamp(16px, 3vw, 40px);
+            background: #fff;
+            border-bottom: 1px solid #e5ebf4;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 3px 14px rgba(16, 43, 86, .05);
+        }
+        .category-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            flex: 0 0 auto;
+            color: #102b56;
+            font-size: 17px;
+            font-weight: 850;
+            text-decoration: none;
+        }
+        .category-brand img { width: 38px; height: 38px; object-fit: contain; }
+        .category-nav { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 30px); }
+        .category-nav a, .category-nav button {
+            padding: 10px 0;
+            border: 0;
+            background: transparent;
+            color: #18365f;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+        .category-nav a:hover, .category-nav button:hover { color: #1f63ff; }
+        .category-nav .category-vendor-cta {
+            padding: 10px 13px;
+            border-radius: 9px;
+            background: #f0f5ff;
+            color: #1745a4;
+        }
+        .category-head-actions { display: flex; align-items: center; gap: 9px; margin-left: auto; }
+        .category-head-actions a, .category-head-actions button {
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 14px;
+            border: 1px solid #dfe7f3;
+            border-radius: 9px;
+            background: #fff;
+            color: #17335d;
+            font-size: 12px;
+            font-weight: 750;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .category-head-actions .category-primary {
+            border-color: #1f63ff;
+            background: #1f63ff;
+            color: #fff;
+        }
+        .category-menu-toggle { display: none !important; }
+        .category-hero {
+            min-height: 204px;
+            display: grid;
+            grid-template-columns: minmax(0, .95fr) minmax(340px, 1.05fr);
+            align-items: center;
+            gap: 24px;
+            max-width: 1480px;
+            margin: 0 auto;
+            padding: 22px clamp(16px, 3vw, 40px);
+        }
+        .category-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 15px;
+            color: #71819a;
+            font-size: 12px;
+            font-weight: 650;
+        }
+        .category-breadcrumb a { color: #1f63ff; text-decoration: none; }
+        .category-intro { display: flex; align-items: center; gap: 18px; min-width: 0; }
+        .category-icon-tile {
+            width: 96px;
+            height: 96px;
+            display: grid;
+            flex: 0 0 96px;
+            place-items: center;
+            border-radius: 25px;
+            background: linear-gradient(140deg, #fff, #eaf1ff);
+            color: #173c85;
+            font-size: 44px;
+            box-shadow: inset 0 0 0 1px #e6edfa;
+        }
+        .category-intro h1 {
+            margin: 0 0 7px;
+            color: #102b56;
+            font-size: clamp(28px, 3.4vw, 44px);
+            line-height: 1.08;
+            letter-spacing: -.045em;
+        }
+        .category-intro p { max-width: 480px; margin: 0; color: #566a87; font-size: 14px; line-height: 1.5; font-weight: 550; }
+        .category-trust-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+        .category-trust-row span {
+            padding: 7px 10px;
+            border: 1px solid #e1e9f6;
+            border-radius: 999px;
+            background: #edf3ff;
+            color: #193d76;
+            font-size: 10px;
+            font-weight: 750;
+        }
+        .category-hero-image {
+            height: 154px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 12px 26px rgba(24, 47, 82, .13);
+        }
+        .category-layout {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            align-items: start;
+            gap: 16px;
+            max-width: 1480px;
+            margin: 0 auto;
+            padding: 0 clamp(16px, 3vw, 40px) 36px;
+        }
+        .category-filter-panel {
+            position: sticky;
+            top: 84px;
+            padding: 15px;
+            border: 1px solid #e3eaf4;
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 7px 20px rgba(24, 47, 82, .06);
+        }
+        .category-filter-heading { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #edf1f7; font-size: 14px; font-weight: 800; }
+        .category-filter-section { padding: 13px 0; border-bottom: 1px solid #edf1f7; }
+        .category-filter-section:last-of-type { border-bottom: 0; }
+        .category-filter-section h3 { margin: 0 0 9px; color: #203a60; font-size: 12px; font-weight: 800; }
+        .category-filter-check { display: flex; align-items: center; gap: 8px; margin: 7px 0; color: #526882; font-size: 12px; }
+        .category-filter-check input { width: 15px; height: 15px; margin: 0; accent-color: #1f63ff; }
+        .category-filter-section select {
+            width: 100%;
+            min-height: 38px;
+            padding: 0 9px;
+            border: 1px solid #dfe7f2;
+            border-radius: 8px;
+            background: #fff;
+            color: #34506f;
+            font-size: 12px;
+        }
+        .category-range { width: 100%; accent-color: #1f63ff; }
+        .category-range-labels { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; color: #7385a0; font-size: 10px; }
+        .category-clear-filters {
+            width: 100%;
+            min-height: 36px;
+            border: 1px solid #9db8f5;
+            border-radius: 9px;
+            background: #fff;
+            color: #1f63ff;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .category-results-main { min-width: 0; }
+        .category-results-toolbar {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 126px 160px;
+            gap: 9px;
+            margin-bottom: 13px;
+        }
+        .category-search-wrap { display: flex; min-width: 0; gap: 8px; }
+        .category-search-wrap input, .category-sort {
+            min-width: 0;
+            height: 40px;
+            padding: 0 12px;
+            border: 1px solid #dfe7f2;
+            border-radius: 9px;
+            background: #fff;
+            color: #203a60;
+            font-size: 12px;
+        }
+        .category-search-wrap input { flex: 1; }
+        .category-search-wrap input:focus, .category-sort:focus { outline: 3px solid rgba(31, 99, 255, .13); border-color: #7ba1f8; }
+        .category-search-button {
+            min-width: 86px;
+            padding: 0 15px;
+            border: 0;
+            border-radius: 9px;
+            background: #1f63ff;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .category-sort { width: 100%; }
+        .category-filter-toggle { display: none; }
+        .category-results-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; color: #71819a; font-size: 11px; }
+        .category-results-meta strong { color: #213d64; }
+        .category-vendor-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .category-vendor-card {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid #e1e8f2;
+            border-radius: 13px;
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(24, 47, 82, .06);
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+        }
+        .category-vendor-card:hover { transform: translateY(-3px); border-color: #bdd0f5; box-shadow: 0 10px 22px rgba(24, 47, 82, .11); }
+        .category-vendor-photo-wrap { position: relative; height: 108px; background: linear-gradient(135deg, #e8effb, #dce8f8); }
+        .category-vendor-photo { width: 100%; height: 100%; object-fit: cover; }
+        .category-vendor-placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: #6880a2; font-size: 38px; }
+        .category-vendor-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            max-width: calc(100% - 50px);
+            overflow: hidden;
+            padding: 5px 8px;
+            border: 1px solid rgba(226, 234, 245, .8);
+            border-radius: 999px;
+            background: rgba(255,255,255,.96);
+            color: #254569;
+            font-size: 9px;
+            font-weight: 850;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .category-vendor-badge.is-verified { color: #16784a; }
+        .category-wishlist-button {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            display: grid;
+            width: 29px;
+            height: 29px;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.75);
+            border-radius: 50%;
+            background: rgba(18, 30, 48, .46);
+            color: #fff;
+            cursor: pointer;
+        }
+        .category-wishlist-button.is-saved { color: #ff4865; background: #fff; }
+        .category-vendor-content { padding: 10px; }
+        .category-vendor-title-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+        .category-vendor-title { overflow: hidden; margin: 0; color: #19365f; font-size: 12px; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
+        .category-vendor-category { overflow: hidden; margin-top: 3px; color: #71829a; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+        .category-vendor-rating { flex: 0 0 auto; color: #344c6c; font-size: 9px; font-weight: 750; }
+        .category-vendor-rating i { color: #f3b51b; }
+        .category-vendor-details { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-top: 8px; }
+        .category-vendor-location { overflow: hidden; color: #6a7d96; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+        .category-vendor-price { flex: 0 0 auto; color: #1e5ce0; font-size: 10px; font-weight: 850; }
+        .category-profile-link {
+            display: flex;
+            min-height: 29px;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 8px;
+            border: 1px solid #d8e3f2;
+            border-radius: 8px;
+            color: #244b85;
+            font-size: 10px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .category-profile-link:hover { border-color: #94b3f5; background: #f3f7ff; color: #1745a4; }
+        .category-empty-state { grid-column: 1 / -1; padding: 38px 20px; border: 1px dashed #cbd8ea; border-radius: 13px; background: #fff; color: #667b97; text-align: center; }
+        .category-empty-state strong { display: block; margin-bottom: 6px; color: #1d385f; font-size: 16px; }
+        .category-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 15px 0 0; }
+        .category-page-button {
+            min-width: 30px;
+            height: 30px;
+            padding: 0 8px;
+            border: 1px solid #dce5f1;
+            border-radius: 7px;
+            background: #fff;
+            color: #34506f;
+            font-size: 11px;
+            font-weight: 750;
+            cursor: pointer;
+        }
+        .category-page-button.is-current { border-color: #1f63ff; background: #1f63ff; color: #fff; }
+        .category-page-button:disabled { opacity: .45; cursor: default; }
+        @media (max-width: 1080px) {
+            .category-vendor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .category-nav { gap: 14px; }
+            .category-brand { font-size: 15px; }
+        }
+        @media (max-width: 780px) {
+            .category-header { min-height: 60px; flex-wrap: wrap; gap: 0; padding: 9px 16px; }
+            .category-brand { font-size: 15px; }
+            .category-brand img { width: 34px; height: 34px; }
+            .category-nav { order: 3; display: none; width: 100%; flex-wrap: wrap; gap: 4px 18px; padding: 8px 0 2px; }
+            .category-header.is-menu-open .category-nav { display: flex; }
+            .category-menu-toggle { display: inline-flex !important; }
+            .category-head-actions { gap: 6px; }
+            .category-head-actions a, .category-head-actions button { min-height: 34px; padding: 0 10px; font-size: 11px; }
+            .category-hero { grid-template-columns: 1fr; gap: 14px; padding-top: 16px; padding-bottom: 15px; }
+            .category-hero-image { height: 150px; }
+            .category-layout { grid-template-columns: minmax(0, 1fr); }
+            .category-filter-panel { display: none; position: relative; top: auto; }
+            .category-layout.is-filters-open .category-filter-panel { display: block; }
+            .category-results-toolbar { grid-template-columns: minmax(0, 1fr) 125px; }
+            .category-filter-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+            .category-vendor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 440px) {
+            .category-results-toolbar { grid-template-columns: minmax(0, 1fr) 104px; gap: 7px; }
+            .category-search-wrap { grid-column: 1 / -1; }
+            .category-search-button { min-width: 68px; padding: 0 9px; }
+            .category-filter-toggle { grid-column: 1; }
+            .category-sort { grid-column: 2; }
+            .category-icon-tile { width: 68px; height: 68px; flex-basis: 68px; border-radius: 19px; font-size: 32px; }
+            .category-intro { gap: 12px; }
+            .category-intro h1 { font-size: 27px; }
+            .category-intro p { font-size: 12px; }
+            .category-vendor-photo-wrap { height: 96px; }
+            .category-vendor-content { padding: 8px; }
+            .category-vendor-title { font-size: 11px; }
+            .category-vendor-rating { font-size: 8px; }
+            .category-vendor-price { font-size: 9px; }
+        }
     </style>
 
     <link rel="stylesheet" href="ui-overhaul.css">
 </head>
 <body>
+
+<main id="categoryLanding" hidden>
+    <header class="category-header" id="categoryHeader">
+        <a class="category-brand" href="home.html"><img src="web-logo.png" alt="StadiumConnect"><span>StadiumConnect</span></a>
+        <nav class="category-nav" aria-label="Main navigation">
+            <a href="home.html#services">Explore</a>
+            <a href="directory.html">Find Vendors</a>
+            <a href="home.html#how">How it Works</a>
+            <a href="event-planner.html">Plan an Event</a>
+            <a class="category-vendor-cta" href="register.html">Join as Vendor</a>
+        </nav>
+        <div class="category-head-actions">
+            <button type="button" class="category-menu-toggle" id="categoryMenuToggle" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <a href="login.html" id="categoryLoginLink">Login</a>
+            <a class="category-primary" href="register.html" id="categoryGetStarted">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </header>
+    <section class="category-hero">
+        <div>
+            <div class="category-breadcrumb"><a href="home.html"><i class="fas fa-house"></i> Home</a><i class="fas fa-chevron-right"></i><span id="categoryBreadcrumb">Services</span></div>
+            <div class="category-intro">
+                <div class="category-icon-tile" id="categoryIcon" aria-hidden="true">✦</div>
+                <div>
+                    <h1 id="categoryTitle">Event Services</h1>
+                    <p id="categoryDescription">Find trusted professionals for your event.</p>
+                </div>
+            </div>
+            <div class="category-trust-row"><span>✓ Verified vendors</span><span>★ Top rated</span><span>↗ Direct booking</span></div>
+        </div>
+        <img class="category-hero-image" id="categoryHeroImage" alt="">
+    </section>
+    <section class="category-layout" id="categoryLayout">
+        <aside class="category-filter-panel" aria-label="Filter results">
+            <div class="category-filter-heading"><i class="fas fa-filter"></i> Filter Results</div>
+            <div class="category-filter-section">
+                <h3>Event Type</h3>
+                <label class="category-filter-check"><input type="checkbox" value="Wedding" data-event-filter> Wedding</label>
+                <label class="category-filter-check"><input type="checkbox" value="Corporate Event" data-event-filter> Corporate Event</label>
+                <label class="category-filter-check"><input type="checkbox" value="Birthday Party" data-event-filter> Birthday Party</label>
+                <label class="category-filter-check"><input type="checkbox" value="Engagement" data-event-filter> Engagement</label>
+                <label class="category-filter-check"><input type="checkbox" value="Other" data-event-filter> Other</label>
+            </div>
+            <div class="category-filter-section">
+                <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                <select id="categoryCityFilter" aria-label="Filter by city"><option value="">All cities</option></select>
+            </div>
+            <div class="category-filter-section">
+                <h3><i class="fas fa-rupee-sign"></i> Maximum Price</h3>
+                <input class="category-range" type="range" id="categoryPriceFilter" min="5000" max="20000000" step="5000" value="20000000" aria-label="Maximum price">
+                <div class="category-range-labels"><span>₹5,000</span><strong id="categoryPriceValue">₹2,00,00,000+</strong></div>
+            </div>
+            <div class="category-filter-section">
+                <h3><i class="fas fa-star"></i> Minimum Rating</h3>
+                <label class="category-filter-check"><input type="radio" name="categoryRating" value="4.5"> 4.5 &amp; above</label>
+                <label class="category-filter-check"><input type="radio" name="categoryRating" value="4"> 4.0 &amp; above</label>
+                <label class="category-filter-check"><input type="radio" name="categoryRating" value="3.5"> 3.5 &amp; above</label>
+            </div>
+            <button type="button" class="category-clear-filters" id="categoryClearFilters"><i class="fas fa-rotate-left"></i> Clear Filters</button>
+        </aside>
+        <div class="category-results-main">
+            <div class="category-results-toolbar">
+                <div class="category-search-wrap">
+                    <input type="search" id="categorySearchInput" placeholder="Search vendors, services, locations..." aria-label="Search vendors">
+                    <button class="category-search-button" type="button" id="categorySearchButton">Search</button>
+                </div>
+                <button type="button" class="category-filter-toggle category-head-actions" id="categoryFilterToggle"><i class="fas fa-sliders"></i> Filters</button>
+                <select class="category-sort" id="categorySort" aria-label="Sort vendors">
+                    <option value="popular">Sort: Popularity</option>
+                    <option value="rating">Sort: Top rated</option>
+                    <option value="price-low">Price: Low to high</option>
+                    <option value="price-high">Price: High to low</option>
+                    <option value="name">Name: A to Z</option>
+                </select>
+            </div>
+            <div class="category-results-meta"><span id="categoryResultCount" aria-live="polite"></span><span>Real vendor listings</span></div>
+            <div class="category-vendor-grid" id="categoryVendorGrid" aria-live="polite"></div>
+            <nav class="category-pagination" id="categoryPagination" aria-label="Vendor result pages"></nav>
+        </div>
+    </section>
+</main>
 
 <div class="bg-animation"></div>
 
@@ -786,7 +1213,7 @@
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
     import { getFirestore, collection, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
-    import { getAuth } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
 
     AOS.init({ duration: 800, once: true });
 
@@ -808,6 +1235,53 @@
     /** City names from Firestore settings/cities (Super Admin) — merged into search + grid */
     let settingsCityNames = [];
     let currentCategory = 'all';
+    let activeCategoryPage = 1;
+    let currentUser = auth.currentUser;
+    const categoryPageSize = 8;
+    const categoryDefinitions = {
+        decorator: {
+            title: 'Decorator Services',
+            singular: 'Decorator',
+            icon: 'fa-wand-magic-sparkles',
+            description: 'Turn your vision into a stunning reality with trusted decorators for your event.',
+            image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85'
+        },
+        photographer: {
+            title: 'Photography Services',
+            singular: 'Photographer',
+            icon: 'fa-camera',
+            description: 'Find experienced photographers to capture the moments you will remember.',
+            image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=85'
+        },
+        caterer: {
+            title: 'Catering Services',
+            singular: 'Caterer',
+            icon: 'fa-utensils',
+            description: 'Explore catering professionals and menus for gatherings of every size.',
+            image: 'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=85'
+        },
+        bandbaja: {
+            title: 'Music & Band Services',
+            singular: 'Music & Band',
+            icon: 'fa-music',
+            description: 'Find music and entertainment professionals to set the mood for your celebration.',
+            image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=85'
+        },
+        makeup: {
+            title: 'Makeup Artist Services',
+            singular: 'Makeup Artist',
+            icon: 'fa-wand-magic-sparkles',
+            description: 'Discover makeup and beauty professionals for your special occasion.',
+            image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=85'
+        },
+        stadium: {
+            title: 'Venues & Stadiums',
+            singular: 'Venue',
+            icon: 'fa-building',
+            description: 'Compare event venues and stadiums by location, capacity and price.',
+            image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85'
+        }
+    };
 
     const defaultVendors = [
         { id: "v1", name: "Elegant Decorators", category: "decorator", city: "Nagpur", priceRange: "₹50,000 - ₹2,00,000", rating: 4.9, logo: "🎨", location: "Sadar, Nagpur" },
@@ -918,9 +1392,283 @@
         if (c.includes("decor")) return "decorator";
         if (c.includes("photo")) return "photographer";
         if (c.includes("cater")) return "caterer";
-        if (c.includes("band")) return "bandbaja";
+        if (c.includes("band") || c.includes("music") || c.includes("dj")) return "bandbaja";
+        if (c.includes("makeup") || c.includes("beauty") || c.includes("makeupartist")) return "makeup";
         if (c.includes("stadium") || c.includes("venue")) return "stadium";
         return c || "service";
+    }
+
+    function escapeCategoryText(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
+
+    function categoryPrice(vendor) {
+        const direct = Number(vendor.minimumPrice ?? vendor.startingPrice ?? vendor.basePrice);
+        if (Number.isFinite(direct) && direct > 0) return direct;
+        const numbers = String(vendor.priceRange || vendor.price || "").replace(/,/g, "").match(/\d+(?:\.\d+)?/g);
+        if (!numbers?.length) return null;
+        const value = Number(numbers[0]);
+        return Number.isFinite(value) && value > 0 ? value : null;
+    }
+
+    function vendorEventDetails(vendor) {
+        const values = [vendor.eventTypes, vendor.eventType, vendor.events, vendor.specialties, vendor.services, vendor.description]
+            .flatMap((value) => Array.isArray(value) ? value : [value])
+            .filter(Boolean);
+        return values.map((value) => String(value)).join(" ").toLowerCase();
+    }
+
+    function wishlistStorageKey() {
+        return `wishlist_${currentUser?.uid || "guest"}`;
+    }
+
+    function loadCategoryWishlist() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(wishlistStorageKey()) || "[]");
+            return Array.isArray(saved) ? saved : [];
+        } catch (error) {
+            console.error("Could not read the saved vendor list.", error);
+            return [];
+        }
+    }
+
+    function toggleCategoryWishlist(vendorId) {
+        const wishlist = loadCategoryWishlist();
+        const saved = wishlist.includes(vendorId);
+        const next = saved ? wishlist.filter((id) => id !== vendorId) : [...wishlist, vendorId];
+        localStorage.setItem(wishlistStorageKey(), JSON.stringify(next));
+        renderCategoryVendors();
+    }
+
+    function categoryVendorImage(vendor) {
+        return resolveVendorLogoUrl(vendor);
+    }
+
+    function categoryVendorBadge(vendor) {
+        if (vendor.verified) return { text: "✓ Verified", className: "is-verified" };
+        const rating = Number(vendor.rating);
+        if (rating >= 4.8) return { text: "★ Top rated", className: "" };
+        return { text: "✦ Vendor", className: "" };
+    }
+
+    function selectedCategoryVendors() {
+        const searchTerm = document.getElementById("categorySearchInput").value.trim().toLowerCase();
+        const city = document.getElementById("categoryCityFilter").value.toLowerCase();
+        const maxPrice = Number(document.getElementById("categoryPriceFilter").value);
+        const minRating = Number(document.querySelector('input[name="categoryRating"]:checked')?.value || 0);
+        const eventTypes = [...document.querySelectorAll("[data-event-filter]:checked")].map((input) => input.value.toLowerCase());
+        const source = currentCategory === "stadium"
+            ? [...allStadiums, ...allVendors.filter((vendor) => normalizeCategory(vendor.category) === "stadium")]
+            : allVendors;
+
+        const filtered = source.filter((vendor) => {
+            if (normalizeCategory(vendor.category) !== currentCategory) return false;
+            if (city && String(vendor.city || "").toLowerCase() !== city) return false;
+            const rating = Number(vendor.rating) || 0;
+            if (minRating && rating < minRating) return false;
+
+            const price = categoryPrice(vendor);
+            if (price !== null && price > maxPrice) return false;
+
+            if (eventTypes.length) {
+                const details = vendorEventDetails(vendor);
+                if (details && !eventTypes.some((eventType) => details.includes(eventType.split(" ")[0]))) return false;
+            }
+
+            if (searchTerm) {
+                const searchable = [
+                    vendor.name, vendor.category, vendor.city, vendor.location, vendor.address,
+                    vendor.description, vendor.tagline, vendor.specialties, vendor.services
+                ].flatMap((value) => Array.isArray(value) ? value : [value]).join(" ").toLowerCase();
+                if (!searchable.includes(searchTerm)) return false;
+            }
+            return true;
+        });
+
+        const sort = document.getElementById("categorySort").value;
+        if (sort === "rating") filtered.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
+        if (sort === "price-low") filtered.sort((a, b) => (categoryPrice(a) ?? Infinity) - (categoryPrice(b) ?? Infinity));
+        if (sort === "price-high") filtered.sort((a, b) => (categoryPrice(b) ?? -Infinity) - (categoryPrice(a) ?? -Infinity));
+        if (sort === "name") filtered.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+        if (sort === "popular") filtered.sort((a, b) => {
+            const popularity = (vendor) => Number(vendor.bookingCount || vendor.bookingsCount || vendor.reviewCount || 0);
+            return popularity(b) - popularity(a) || (Number(b.rating) || 0) - (Number(a.rating) || 0);
+        });
+        return filtered;
+    }
+
+    function renderCategoryPagination(totalPages) {
+        const pagination = document.getElementById("categoryPagination");
+        pagination.replaceChildren();
+        if (totalPages <= 1) return;
+
+        const addButton = (label, page, disabled = false, current = false) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = `category-page-button${current ? " is-current" : ""}`;
+            button.textContent = label;
+            button.disabled = disabled;
+            if (current) button.setAttribute("aria-current", "page");
+            button.addEventListener("click", () => {
+                activeCategoryPage = page;
+                renderCategoryVendors();
+                document.querySelector(".category-results-toolbar").scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+            pagination.append(button);
+        };
+
+        addButton("‹", Math.max(1, activeCategoryPage - 1), activeCategoryPage === 1);
+        for (let page = 1; page <= totalPages; page++) {
+            addButton(String(page), page, false, page === activeCategoryPage);
+        }
+        addButton("›", Math.min(totalPages, activeCategoryPage + 1), activeCategoryPage === totalPages);
+    }
+
+    function renderCategoryVendors() {
+        const grid = document.getElementById("categoryVendorGrid");
+        if (!grid) return;
+        const vendors = selectedCategoryVendors();
+        const totalPages = Math.ceil(vendors.length / categoryPageSize);
+        activeCategoryPage = Math.min(Math.max(1, activeCategoryPage), Math.max(1, totalPages));
+        const start = (activeCategoryPage - 1) * categoryPageSize;
+        const pageVendors = vendors.slice(start, start + categoryPageSize);
+        const wishlist = loadCategoryWishlist();
+
+        document.getElementById("categoryResultCount").innerHTML = vendors.length
+            ? `Showing <strong>${start + 1}–${Math.min(start + categoryPageSize, vendors.length)}</strong> of <strong>${vendors.length}</strong> ${escapeCategoryText(categoryDefinitions[currentCategory]?.singular.toLowerCase() || "service")} listings`
+            : `<strong>0</strong> matching listings`;
+
+        if (!pageVendors.length) {
+            grid.innerHTML = `<div class="category-empty-state"><strong>No ${escapeCategoryText(categoryDefinitions[currentCategory]?.singular.toLowerCase() || "service")} listings match these filters.</strong>Try changing your search or clearing the filters.</div>`;
+            renderCategoryPagination(totalPages);
+            return;
+        }
+
+        grid.innerHTML = pageVendors.map((vendor) => {
+            const name = escapeCategoryText(vendor.name || "Event professional");
+            const categoryLabel = escapeCategoryText(categoryMeta(vendor.category).label.replace(/^[^\s]+\s/, ""));
+            const city = escapeCategoryText(vendor.city || "Location on request");
+            const location = escapeCategoryText(vendor.location || vendor.address || "");
+            const priceText = escapeCategoryText(vendor.priceRange || (categoryPrice(vendor) ? `₹${categoryPrice(vendor).toLocaleString("en-IN")}+` : "Request quote"));
+            const imageUrl = categoryVendorImage(vendor);
+            const badge = categoryVendorBadge(vendor);
+            const saved = wishlist.includes(vendor.id);
+            const rating = Number(vendor.rating);
+            const ratingText = Number.isFinite(rating) && rating > 0 ? rating.toFixed(1) : "New";
+            const imageMarkup = imageUrl
+                ? `<img class="category-vendor-photo" src="${escapeCategoryText(imageUrl)}" alt="${name}" loading="lazy" onerror="this.remove();this.parentElement.querySelector('.category-vendor-placeholder').hidden=false">`
+                : "";
+            return `<article class="category-vendor-card">
+                <div class="category-vendor-photo-wrap">
+                    ${imageMarkup}<span class="category-vendor-placeholder" ${imageUrl ? "hidden" : ""}><i class="fas ${categoryDefinitions[currentCategory]?.icon || "fa-store"}"></i></span>
+                    <span class="category-vendor-badge ${badge.className}">${badge.text}</span>
+                    <button class="category-wishlist-button${saved ? " is-saved" : ""}" type="button" data-save-vendor="${escapeCategoryText(vendor.id)}" aria-label="${saved ? "Remove from" : "Add to"} saved vendors" aria-pressed="${saved}"><i class="${saved ? "fas" : "far"} fa-heart"></i></button>
+                </div>
+                <div class="category-vendor-content">
+                    <div class="category-vendor-title-line"><div style="min-width:0"><h2 class="category-vendor-title" title="${name}">${name}</h2><div class="category-vendor-category">${categoryLabel}</div></div><span class="category-vendor-rating"><i class="fas fa-star"></i> ${ratingText}</span></div>
+                    <div class="category-vendor-details"><span class="category-vendor-location"><i class="fas fa-map-marker-alt"></i> ${city}${location ? ` · ${location}` : ""}</span><span class="category-vendor-price">${priceText}</span></div>
+                    <a class="category-profile-link" href="vendor-detail.html?id=${encodeURIComponent(vendor.id)}">View Profile <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>`;
+        }).join("");
+
+        grid.querySelectorAll("[data-save-vendor]").forEach((button) => {
+            button.addEventListener("click", () => toggleCategoryWishlist(button.dataset.saveVendor));
+        });
+        renderCategoryPagination(totalPages);
+    }
+
+    function openCategoryPage(categoryValue) {
+        const normalizedCategory = normalizeCategory(categoryValue);
+        const definition = categoryDefinitions[normalizedCategory];
+        if (!definition) return false;
+
+        currentCategory = normalizedCategory;
+        activeCategoryPage = 1;
+        document.body.classList.add("category-mode");
+        document.getElementById("categoryLanding").hidden = false;
+        document.title = `${definition.title} | StadiumConnect`;
+        document.getElementById("categoryTitle").textContent = definition.title;
+        document.getElementById("categoryBreadcrumb").textContent = definition.singular;
+        document.getElementById("categoryDescription").textContent = definition.description;
+        document.getElementById("categoryIcon").innerHTML = `<i class="fas ${definition.icon}"></i>`;
+        const hero = document.getElementById("categoryHeroImage");
+        hero.src = definition.image;
+        hero.alt = `${definition.singular} event services`;
+
+        const cities = [...new Set(
+            [...allVendors, ...allStadiums]
+                .filter((vendor) => normalizeCategory(vendor.category) === normalizedCategory)
+                .map((vendor) => String(vendor.city || "").trim())
+                .filter(Boolean)
+        )].sort((a, b) => a.localeCompare(b));
+        const cityFilter = document.getElementById("categoryCityFilter");
+        cityFilter.innerHTML = '<option value="">All cities</option>' + cities.map((city) =>
+            `<option value="${escapeCategoryText(city.toLowerCase())}">${escapeCategoryText(city)}</option>`
+        ).join("");
+
+        const initialCity = new URLSearchParams(location.search).get("location");
+        if (initialCity) {
+            const matchingCity = cities.find((city) => city.toLowerCase() === initialCity.split(",")[0].trim().toLowerCase());
+            if (matchingCity) cityFilter.value = matchingCity.toLowerCase();
+        }
+
+        const searchInput = document.getElementById("categorySearchInput");
+        const initialSearch = new URLSearchParams(location.search).get("search");
+        if (initialSearch) searchInput.value = initialSearch;
+        renderCategoryVendors();
+        return true;
+    }
+
+    function setupCategoryFilters() {
+        const layout = document.getElementById("categoryLayout");
+        const rerender = () => {
+            activeCategoryPage = 1;
+            renderCategoryVendors();
+        };
+        document.getElementById("categorySearchInput").addEventListener("input", rerender);
+        document.getElementById("categorySearchButton").addEventListener("click", rerender);
+        document.getElementById("categorySearchInput").addEventListener("keydown", (event) => {
+            if (event.key === "Enter") rerender();
+        });
+        document.getElementById("categorySort").addEventListener("change", rerender);
+        document.getElementById("categoryCityFilter").addEventListener("change", rerender);
+        document.querySelectorAll("[data-event-filter], input[name='categoryRating']").forEach((input) => input.addEventListener("change", rerender));
+        document.getElementById("categoryPriceFilter").addEventListener("input", (event) => {
+            const maximum = Number(event.target.value);
+            document.getElementById("categoryPriceValue").textContent = maximum >= 20000000
+                ? "₹2,00,00,000+"
+                : `Up to ₹${maximum.toLocaleString("en-IN")}`;
+            rerender();
+        });
+        document.getElementById("categoryClearFilters").addEventListener("click", () => {
+            document.querySelectorAll("[data-event-filter]").forEach((input) => { input.checked = false; });
+            document.querySelectorAll("input[name='categoryRating']").forEach((input) => { input.checked = false; });
+            document.getElementById("categoryCityFilter").value = "";
+            document.getElementById("categoryPriceFilter").value = "20000000";
+            document.getElementById("categoryPriceValue").textContent = "₹2,00,00,000+";
+            document.getElementById("categorySearchInput").value = "";
+            rerender();
+        });
+        document.getElementById("categoryFilterToggle").addEventListener("click", () => {
+            const expanded = layout.classList.toggle("is-filters-open");
+            document.getElementById("categoryFilterToggle").setAttribute("aria-expanded", String(expanded));
+        });
+        document.getElementById("categoryMenuToggle").addEventListener("click", () => {
+            const header = document.getElementById("categoryHeader");
+            const expanded = header.classList.toggle("is-menu-open");
+            document.getElementById("categoryMenuToggle").setAttribute("aria-expanded", String(expanded));
+        });
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (!document.getElementById("categoryLanding").hidden) renderCategoryVendors();
+        });
     }
 
     function categoryMeta(rawCategory) {
@@ -1149,10 +1897,15 @@
         });
     });
 
+    setupCategoryFilters();
+
     loadData().then(() => {
         const params = new URLSearchParams(window.location.search);
         const city = params.get('location');
         const category = params.get('category');
+        if (category && openCategoryPage(category)) {
+            return;
+        }
         if (city) {
             document.getElementById('searchInput').value = city;
             searchByCity(city.split(',')[0]);
