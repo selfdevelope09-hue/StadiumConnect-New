@@ -14,6 +14,20 @@
             box-sizing: border-box;
             font-family: 'Inter', sans-serif;
         }
+        .category-hero-search { display: flex; max-width: 560px; min-width: 0; gap: 8px; margin-top: 16px; }
+        .category-hero-search input {
+            flex: 1;
+            min-width: 0;
+            height: 42px;
+            padding: 0 14px;
+            border: 1px solid #dfe7f2;
+            border-radius: 10px;
+            background: #fff;
+            color: #203a60;
+            font-size: 12px;
+            box-shadow: 0 5px 16px rgba(24, 47, 82, .05);
+        }
+        .category-hero-search input:focus { outline: 3px solid rgba(31, 99, 255, .13); border-color: #7ba1f8; }
 
         :root {
             --primary: #ff7a1a;
@@ -28,6 +42,32 @@
             --warning: #ffc107;
             --info: #17a2b8;
         }
+        .directory-category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            max-width: 1480px;
+            margin: 0 auto 15px;
+            padding: 8px clamp(16px, 3vw, 40px);
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+        .directory-category-tab {
+            min-height: 39px;
+            flex: 0 0 auto;
+            padding: 0 17px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: transparent;
+            color: #304966;
+            font-size: 12px;
+            font-weight: 750;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .directory-category-tab:hover { background: #f0f5ff; }
+        .directory-category-tab.is-active { background: #142f59; color: #fff; box-shadow: 0 4px 12px rgba(20, 47, 89, .18); }
+        .directory-category-tab i { margin-right: 6px; }
 
         body {
             background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
@@ -675,14 +715,7 @@
             color: #102b56 !important;
             overflow-x: hidden;
         }
-        body.category-mode > .bg-animation,
-        body.category-mode > .header,
-        body.category-mode > .hero,
-        body.category-mode > .search-premium,
-        body.category-mode > .stats-container,
-        body.category-mode > .section-container,
-        body.category-mode > .results-section,
-        body.category-mode > .footer-premium {
+        body.category-mode > :not(#categoryLanding):not(script):not(style) {
             display: none !important;
         }
         #categoryLanding[hidden] { display: none !important; }
@@ -751,9 +784,9 @@
         }
         .category-menu-toggle { display: none !important; }
         .category-hero {
-            min-height: 204px;
+            min-height: 224px;
             display: grid;
-            grid-template-columns: minmax(0, .95fr) minmax(340px, 1.05fr);
+            grid-template-columns: minmax(0, .9fr) minmax(340px, 1.1fr);
             align-items: center;
             gap: 24px;
             max-width: 1480px;
@@ -802,7 +835,7 @@
             font-weight: 750;
         }
         .category-hero-image {
-            height: 154px;
+            height: 180px;
             width: 100%;
             object-fit: cover;
             border-radius: 16px;
@@ -829,7 +862,7 @@
         .category-filter-heading { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #edf1f7; font-size: 14px; font-weight: 800; }
         .category-filter-section { padding: 13px 0; border-bottom: 1px solid #edf1f7; }
         .category-filter-section:last-of-type { border-bottom: 0; }
-        .category-filter-section h3 { margin: 0 0 9px; color: #203a60; font-size: 12px; font-weight: 800; }
+        body.category-mode .category-filter-section h3 { margin: 0 0 9px; color: #203a60; font-size: 12px; line-height: 1.35; font-weight: 800; }
         .category-filter-check { display: flex; align-items: center; gap: 8px; margin: 7px 0; color: #526882; font-size: 12px; }
         .category-filter-check input { width: 15px; height: 15px; margin: 0; accent-color: #1f63ff; }
         .category-filter-section select {
@@ -862,6 +895,7 @@
             gap: 9px;
             margin-bottom: 13px;
         }
+        .category-results-toolbar .category-results-meta { margin: 0; }
         .category-search-wrap { display: flex; min-width: 0; gap: 8px; }
         .category-search-wrap input, .category-sort {
             min-width: 0;
@@ -887,7 +921,21 @@
             cursor: pointer;
         }
         .category-sort { width: 100%; }
-        .category-filter-toggle { display: none; }
+        .category-filter-toggle {
+            display: none;
+            min-height: 40px;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0 10px;
+            border: 1px solid #dfe7f2;
+            border-radius: 9px;
+            background: #fff;
+            color: #203a60;
+            font-size: 11px;
+            font-weight: 750;
+            cursor: pointer;
+        }
         .category-results-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; color: #71819a; font-size: 11px; }
         .category-results-meta strong { color: #213d64; }
         .category-vendor-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -901,9 +949,29 @@
             transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
         }
         .category-vendor-card:hover { transform: translateY(-3px); border-color: #bdd0f5; box-shadow: 0 10px 22px rgba(24, 47, 82, .11); }
+        .category-vendor-join {
+            min-height: 238px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            border: 1px solid #d5e2fb;
+            border-radius: 13px;
+            background: linear-gradient(155deg, #f3f7ff, #dce9ff);
+            color: #17345f;
+            text-align: center;
+            text-decoration: none;
+        }
+        .category-vendor-join i { margin-bottom: 12px; color: #e4a500; font-size: 24px; }
+        .category-vendor-join strong { max-width: 190px; font-size: 16px; line-height: 1.3; }
+        .category-vendor-join span { margin-top: 7px; color: #5a7193; font-size: 11px; }
+        .category-vendor-join em { margin-top: 14px; padding: 9px 13px; border-radius: 8px; background: #1f63ff; color: #fff; font-size: 11px; font-style: normal; font-weight: 800; }
+        .category-vendor-join:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(24, 47, 82, .11); }
         .category-vendor-photo-wrap { position: relative; height: 108px; background: linear-gradient(135deg, #e8effb, #dce8f8); }
         .category-vendor-photo { width: 100%; height: 100%; object-fit: cover; }
         .category-vendor-placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: #6880a2; font-size: 38px; }
+        .category-vendor-placeholder[hidden] { display: none; }
         .category-vendor-badge {
             position: absolute;
             top: 8px;
@@ -938,7 +1006,7 @@
         .category-wishlist-button.is-saved { color: #ff4865; background: #fff; }
         .category-vendor-content { padding: 10px; }
         .category-vendor-title-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
-        .category-vendor-title { overflow: hidden; margin: 0; color: #19365f; font-size: 12px; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
+        body.category-mode .category-vendor-title { overflow: hidden; margin: 0; color: #19365f; font-size: 12px; line-height: 1.3; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
         .category-vendor-category { overflow: hidden; margin-top: 3px; color: #71829a; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
         .category-vendor-rating { flex: 0 0 auto; color: #344c6c; font-size: 9px; font-weight: 750; }
         .category-vendor-rating i { color: #f3b51b; }
@@ -993,10 +1061,12 @@
             .category-head-actions a, .category-head-actions button { min-height: 34px; padding: 0 10px; font-size: 11px; }
             .category-hero { grid-template-columns: 1fr; gap: 14px; padding-top: 16px; padding-bottom: 15px; }
             .category-hero-image { height: 150px; }
+            .directory-category-tabs { justify-content: flex-start; margin-bottom: 10px; }
             .category-layout { grid-template-columns: minmax(0, 1fr); }
             .category-filter-panel { display: none; position: relative; top: auto; }
             .category-layout.is-filters-open .category-filter-panel { display: block; }
             .category-results-toolbar { grid-template-columns: minmax(0, 1fr) 125px; }
+            .category-results-toolbar .category-results-meta { grid-column: 1 / -1; grid-row: 2; }
             .category-filter-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
             .category-vendor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
@@ -1020,9 +1090,9 @@
 
     <link rel="stylesheet" href="ui-overhaul.css">
 </head>
-<body>
+<body class="category-mode">
 
-<main id="categoryLanding" hidden>
+<main id="categoryLanding">
     <header class="category-header" id="categoryHeader">
         <a class="category-brand" href="home.html"><img src="web-logo.png" alt="StadiumConnect"><span>StadiumConnect</span></a>
         <nav class="category-nav" aria-label="Main navigation">
@@ -1044,33 +1114,53 @@
             <div class="category-intro">
                 <div class="category-icon-tile" id="categoryIcon" aria-hidden="true">✦</div>
                 <div>
-                    <h1 id="categoryTitle">Event Services</h1>
-                    <p id="categoryDescription">Find trusted professionals for your event.</p>
+                    <h1 id="categoryTitle">StadiumConnect Directory</h1>
+                    <p id="categoryDescription">Find the best vendors, decorators, photographers, caterers and more for your dream event — all in one place.</p>
                 </div>
             </div>
-            <div class="category-trust-row"><span>✓ Verified vendors</span><span>★ Top rated</span><span>↗ Direct booking</span></div>
+            <div class="category-hero-search">
+                <input type="search" id="categorySearchInput" placeholder="Search vendors (e.g. photographers, decorators...)" aria-label="Search vendors">
+                <button class="category-search-button" type="button" id="categorySearchButton">Search <i class="fas fa-arrow-right"></i></button>
+            </div>
         </div>
         <img class="category-hero-image" id="categoryHeroImage" alt="">
     </section>
+    <nav class="directory-category-tabs" aria-label="Vendor categories">
+        <button type="button" class="directory-category-tab is-active" data-directory-category="all"><i class="fas fa-grip"></i> All</button>
+        <button type="button" class="directory-category-tab" data-directory-category="decorator"><i class="fas fa-wand-magic-sparkles"></i> Decorators</button>
+        <button type="button" class="directory-category-tab" data-directory-category="photographer"><i class="fas fa-camera"></i> Photographers</button>
+        <button type="button" class="directory-category-tab" data-directory-category="caterer"><i class="fas fa-concierge-bell"></i> Caterers</button>
+        <button type="button" class="directory-category-tab" data-directory-category="makeup"><i class="fas fa-paintbrush"></i> Makeup Artists</button>
+        <button type="button" class="directory-category-tab" data-directory-category="bandbaja"><i class="fas fa-music"></i> Music &amp; Bands</button>
+        <button type="button" class="directory-category-tab" data-directory-category="stadium"><i class="fas fa-building"></i> Venues</button>
+    </nav>
     <section class="category-layout" id="categoryLayout">
         <aside class="category-filter-panel" aria-label="Filter results">
             <div class="category-filter-heading"><i class="fas fa-filter"></i> Filter Results</div>
             <div class="category-filter-section">
-                <h3>Event Type</h3>
-                <label class="category-filter-check"><input type="checkbox" value="Wedding" data-event-filter> Wedding</label>
-                <label class="category-filter-check"><input type="checkbox" value="Corporate Event" data-event-filter> Corporate Event</label>
-                <label class="category-filter-check"><input type="checkbox" value="Birthday Party" data-event-filter> Birthday Party</label>
-                <label class="category-filter-check"><input type="checkbox" value="Engagement" data-event-filter> Engagement</label>
-                <label class="category-filter-check"><input type="checkbox" value="Other" data-event-filter> Other</label>
+                <h3>Category</h3>
+                <select id="categoryCategoryFilter" aria-label="Filter by category">
+                    <option value="all">All Categories</option>
+                    <option value="decorator">Decorators</option>
+                    <option value="photographer">Photographers</option>
+                    <option value="caterer">Caterers</option>
+                    <option value="makeup">Makeup Artists</option>
+                    <option value="bandbaja">Music &amp; Bands</option>
+                    <option value="stadium">Venues</option>
+                </select>
             </div>
             <div class="category-filter-section">
                 <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
                 <select id="categoryCityFilter" aria-label="Filter by city"><option value="">All cities</option></select>
             </div>
             <div class="category-filter-section">
-                <h3><i class="fas fa-rupee-sign"></i> Maximum Price</h3>
-                <input class="category-range" type="range" id="categoryPriceFilter" min="5000" max="20000000" step="5000" value="20000000" aria-label="Maximum price">
-                <div class="category-range-labels"><span>₹5,000</span><strong id="categoryPriceValue">₹2,00,00,000+</strong></div>
+                <h3><i class="fas fa-rupee-sign"></i> Price Range</h3>
+                <label class="category-filter-check" for="categoryMinPriceFilter">Minimum</label>
+                <input class="category-range" type="range" id="categoryMinPriceFilter" min="0" max="20000000" step="5000" value="0" aria-label="Minimum price">
+                <div class="category-range-labels"><span>₹0</span><strong id="categoryMinPriceValue">₹0</strong></div>
+                <label class="category-filter-check" for="categoryPriceFilter">Maximum</label>
+                <input class="category-range" type="range" id="categoryPriceFilter" min="0" max="20000000" step="5000" value="20000000" aria-label="Maximum price">
+                <div class="category-range-labels"><span>₹0</span><strong id="categoryPriceValue">₹2,00,00,000+</strong></div>
             </div>
             <div class="category-filter-section">
                 <h3><i class="fas fa-star"></i> Minimum Rating</h3>
@@ -1082,11 +1172,8 @@
         </aside>
         <div class="category-results-main">
             <div class="category-results-toolbar">
-                <div class="category-search-wrap">
-                    <input type="search" id="categorySearchInput" placeholder="Search vendors, services, locations..." aria-label="Search vendors">
-                    <button class="category-search-button" type="button" id="categorySearchButton">Search</button>
-                </div>
-                <button type="button" class="category-filter-toggle category-head-actions" id="categoryFilterToggle"><i class="fas fa-sliders"></i> Filters</button>
+                <div class="category-results-meta"><span id="categoryResultCount" aria-live="polite"></span><span>Real vendor listings</span></div>
+                <button type="button" class="category-filter-toggle" id="categoryFilterToggle"><i class="fas fa-sliders"></i> Filters</button>
                 <select class="category-sort" id="categorySort" aria-label="Sort vendors">
                     <option value="popular">Sort: Popularity</option>
                     <option value="rating">Sort: Top rated</option>
@@ -1095,7 +1182,6 @@
                     <option value="name">Name: A to Z</option>
                 </select>
             </div>
-            <div class="category-results-meta"><span id="categoryResultCount" aria-live="polite"></span><span>Real vendor listings</span></div>
             <div class="category-vendor-grid" id="categoryVendorGrid" aria-live="polite"></div>
             <nav class="category-pagination" id="categoryPagination" aria-label="Vendor result pages"></nav>
         </div>
@@ -1239,6 +1325,13 @@
     let currentUser = auth.currentUser;
     const categoryPageSize = 8;
     const categoryDefinitions = {
+        all: {
+            title: 'StadiumConnect Directory',
+            singular: 'Directory',
+            icon: 'fa-store',
+            description: 'Find the best vendors, decorators, photographers, caterers and more for your dream event — all in one place.',
+            image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85'
+        },
         decorator: {
             title: 'Decorator Services',
             singular: 'Decorator',
@@ -1307,8 +1400,8 @@
             const vendorsSnap = await getDocs(collection(db, "vendors"));
             if (vendorsSnap.docs.length > 0) {
                 const allData = vendorsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-                allStadiums = allData.filter(v => v.category === 'stadium');
-                allVendors = allData.filter(v => v.category !== 'stadium');
+                allStadiums = allData.filter(v => normalizeCategory(v.category) === 'stadium');
+                allVendors = allData.filter(v => normalizeCategory(v.category) !== 'stadium');
             } else {
                 allVendors = defaultVendors;
                 allStadiums = defaultStadiums;
@@ -1417,6 +1510,21 @@
         return Number.isFinite(value) && value > 0 ? value : null;
     }
 
+    function categoryPriceLabel(vendor) {
+        const raw = vendor.priceRange ?? vendor.price;
+        if (typeof raw === "number" || (typeof raw === "string" && /^\s*[\d,]+(?:\.\d+)?\s*$/.test(raw))) {
+            const value = Number(String(raw).replace(/,/g, "").trim());
+            if (Number.isFinite(value) && value > 0) return `₹${value.toLocaleString("en-IN")}`;
+        }
+        if (typeof raw === "string" && /^\s*₹?\s*[\d,]+(?:\.\d+)?(?:\s*(?:-|–|to)\s*₹?\s*[\d,]+(?:\.\d+)?)+\s*$/i.test(raw)) {
+            return raw.replace(/(₹?\s*)([\d,]+(?:\.\d+)?)/g, (_, prefix, amount) =>
+                `${prefix}${prefix.includes("₹") ? "" : "₹"}${Number(amount.replace(/,/g, "")).toLocaleString("en-IN")}`);
+        }
+        if (raw !== undefined && raw !== null && String(raw).trim()) return String(raw).trim();
+        const price = categoryPrice(vendor);
+        return price ? `₹${price.toLocaleString("en-IN")}+` : "Request quote";
+    }
+
     function vendorEventDetails(vendor) {
         const values = [vendor.eventTypes, vendor.eventType, vendor.events, vendor.specialties, vendor.services, vendor.description]
             .flatMap((value) => Array.isArray(value) ? value : [value])
@@ -1460,26 +1568,19 @@
     function selectedCategoryVendors() {
         const searchTerm = document.getElementById("categorySearchInput").value.trim().toLowerCase();
         const city = document.getElementById("categoryCityFilter").value.toLowerCase();
+        const minPrice = Number(document.getElementById("categoryMinPriceFilter").value);
         const maxPrice = Number(document.getElementById("categoryPriceFilter").value);
         const minRating = Number(document.querySelector('input[name="categoryRating"]:checked')?.value || 0);
-        const eventTypes = [...document.querySelectorAll("[data-event-filter]:checked")].map((input) => input.value.toLowerCase());
-        const source = currentCategory === "stadium"
-            ? [...allStadiums, ...allVendors.filter((vendor) => normalizeCategory(vendor.category) === "stadium")]
-            : allVendors;
+        const source = [...allVendors, ...allStadiums];
 
         const filtered = source.filter((vendor) => {
-            if (normalizeCategory(vendor.category) !== currentCategory) return false;
+            if (currentCategory !== "all" && normalizeCategory(vendor.category) !== currentCategory) return false;
             if (city && String(vendor.city || "").toLowerCase() !== city) return false;
             const rating = Number(vendor.rating) || 0;
             if (minRating && rating < minRating) return false;
 
             const price = categoryPrice(vendor);
-            if (price !== null && price > maxPrice) return false;
-
-            if (eventTypes.length) {
-                const details = vendorEventDetails(vendor);
-                if (details && !eventTypes.some((eventType) => details.includes(eventType.split(" ")[0]))) return false;
-            }
+            if (price !== null && (price < minPrice || price > maxPrice)) return false;
 
             if (searchTerm) {
                 const searchable = [
@@ -1555,7 +1656,7 @@
             const categoryLabel = escapeCategoryText(categoryMeta(vendor.category).label.replace(/^[^\s]+\s/, ""));
             const city = escapeCategoryText(vendor.city || "Location on request");
             const location = escapeCategoryText(vendor.location || vendor.address || "");
-            const priceText = escapeCategoryText(vendor.priceRange || (categoryPrice(vendor) ? `₹${categoryPrice(vendor).toLocaleString("en-IN")}+` : "Request quote"));
+            const priceText = escapeCategoryText(categoryPriceLabel(vendor));
             const imageUrl = categoryVendorImage(vendor);
             const badge = categoryVendorBadge(vendor);
             const saved = wishlist.includes(vendor.id);
@@ -1576,7 +1677,9 @@
                     <a class="category-profile-link" href="vendor-detail.html?id=${encodeURIComponent(vendor.id)}">View Profile <i class="fas fa-arrow-right"></i></a>
                 </div>
             </article>`;
-        }).join("");
+        }).join("") + (currentCategory === "all" && activeCategoryPage === 1
+            ? `<a class="category-vendor-join" href="register.html"><i class="fas fa-crown"></i><strong>List Your Business on StadiumConnect</strong><span>Grow your brand. Get more bookings.</span><em>Become a Vendor <i class="fas fa-arrow-right"></i></em></a>`
+            : "");
 
         grid.querySelectorAll("[data-save-vendor]").forEach((button) => {
             button.addEventListener("click", () => toggleCategoryWishlist(button.dataset.saveVendor));
@@ -1584,11 +1687,13 @@
         renderCategoryPagination(totalPages);
     }
 
-    function openCategoryPage(categoryValue) {
-        const normalizedCategory = normalizeCategory(categoryValue);
+    function openCategoryPage(categoryValue, { restoreQuery = false, updateUrl = false } = {}) {
+        const normalizedCategory = categoryValue === "all" ? "all" : normalizeCategory(categoryValue);
         const definition = categoryDefinitions[normalizedCategory];
         if (!definition) return false;
 
+        const previousCity = document.getElementById("categoryCityFilter").value;
+        const previousSearch = document.getElementById("categorySearchInput").value;
         currentCategory = normalizedCategory;
         activeCategoryPage = 1;
         document.body.classList.add("category-mode");
@@ -1598,30 +1703,48 @@
         document.getElementById("categoryBreadcrumb").textContent = definition.singular;
         document.getElementById("categoryDescription").textContent = definition.description;
         document.getElementById("categoryIcon").innerHTML = `<i class="fas ${definition.icon}"></i>`;
+        document.getElementById("categoryCategoryFilter").value = normalizedCategory;
+        document.querySelectorAll("[data-directory-category]").forEach((tab) => {
+            const active = tab.dataset.directoryCategory === normalizedCategory;
+            tab.classList.toggle("is-active", active);
+            tab.setAttribute("aria-current", active ? "true" : "false");
+        });
+        if (updateUrl) {
+            const url = new URL(window.location.href);
+            if (normalizedCategory === "all") url.searchParams.delete("category");
+            else url.searchParams.set("category", normalizedCategory);
+            history.replaceState(null, "", url);
+        }
         const hero = document.getElementById("categoryHeroImage");
         hero.src = definition.image;
         hero.alt = `${definition.singular} event services`;
 
-        const cities = [...new Set(
-            [...allVendors, ...allStadiums]
-                .filter((vendor) => normalizeCategory(vendor.category) === normalizedCategory)
-                .map((vendor) => String(vendor.city || "").trim())
-                .filter(Boolean)
-        )].sort((a, b) => a.localeCompare(b));
+        const cityNames = [...allVendors, ...allStadiums]
+            .filter((vendor) => normalizedCategory === "all" || normalizeCategory(vendor.category) === normalizedCategory)
+            .map((vendor) => String(vendor.city || "").trim())
+            .filter(Boolean);
+        const cityMap = new Map();
+        cityNames.forEach((city) => {
+            const key = city.toLocaleLowerCase();
+            if (!cityMap.has(key) || city[0] !== city[0].toLocaleLowerCase()) cityMap.set(key, city);
+        });
+        const cities = [...cityMap.values()].sort((a, b) => a.localeCompare(b));
         const cityFilter = document.getElementById("categoryCityFilter");
         cityFilter.innerHTML = '<option value="">All cities</option>' + cities.map((city) =>
             `<option value="${escapeCategoryText(city.toLowerCase())}">${escapeCategoryText(city)}</option>`
         ).join("");
 
-        const initialCity = new URLSearchParams(location.search).get("location");
+        const params = new URLSearchParams(location.search);
+        const initialCity = restoreQuery ? params.get("location") : previousCity;
         if (initialCity) {
             const matchingCity = cities.find((city) => city.toLowerCase() === initialCity.split(",")[0].trim().toLowerCase());
             if (matchingCity) cityFilter.value = matchingCity.toLowerCase();
         }
 
         const searchInput = document.getElementById("categorySearchInput");
-        const initialSearch = new URLSearchParams(location.search).get("search");
+        const initialSearch = restoreQuery ? params.get("search") : previousSearch;
         if (initialSearch) searchInput.value = initialSearch;
+        else searchInput.value = "";
         renderCategoryVendors();
         return true;
     }
@@ -1637,24 +1760,46 @@
         document.getElementById("categorySearchInput").addEventListener("keydown", (event) => {
             if (event.key === "Enter") rerender();
         });
+        document.getElementById("categoryCategoryFilter").addEventListener("change", (event) => {
+            openCategoryPage(event.target.value, { updateUrl: true });
+        });
+        document.querySelectorAll("[data-directory-category]").forEach((tab) => {
+            tab.addEventListener("click", () => openCategoryPage(tab.dataset.directoryCategory, { updateUrl: true }));
+        });
         document.getElementById("categorySort").addEventListener("change", rerender);
         document.getElementById("categoryCityFilter").addEventListener("change", rerender);
-        document.querySelectorAll("[data-event-filter], input[name='categoryRating']").forEach((input) => input.addEventListener("change", rerender));
+        document.querySelectorAll("input[name='categoryRating']").forEach((input) => input.addEventListener("change", rerender));
+        document.getElementById("categoryMinPriceFilter").addEventListener("input", (event) => {
+            const minimum = Number(event.target.value);
+            const maximumFilter = document.getElementById("categoryPriceFilter");
+            if (minimum > Number(maximumFilter.value)) maximumFilter.value = String(minimum);
+            document.getElementById("categoryMinPriceValue").textContent = `₹${minimum.toLocaleString("en-IN")}`;
+            document.getElementById("categoryPriceValue").textContent = Number(maximumFilter.value) >= 20000000
+                ? "₹2,00,00,000+"
+                : `₹${Number(maximumFilter.value).toLocaleString("en-IN")}`;
+            rerender();
+        });
         document.getElementById("categoryPriceFilter").addEventListener("input", (event) => {
             const maximum = Number(event.target.value);
+            const minimumFilter = document.getElementById("categoryMinPriceFilter");
+            if (maximum < Number(minimumFilter.value)) minimumFilter.value = String(maximum);
+            document.getElementById("categoryMinPriceValue").textContent = `₹${Number(minimumFilter.value).toLocaleString("en-IN")}`;
             document.getElementById("categoryPriceValue").textContent = maximum >= 20000000
                 ? "₹2,00,00,000+"
-                : `Up to ₹${maximum.toLocaleString("en-IN")}`;
+                : `₹${maximum.toLocaleString("en-IN")}`;
             rerender();
         });
         document.getElementById("categoryClearFilters").addEventListener("click", () => {
-            document.querySelectorAll("[data-event-filter]").forEach((input) => { input.checked = false; });
             document.querySelectorAll("input[name='categoryRating']").forEach((input) => { input.checked = false; });
+            document.getElementById("categoryCategoryFilter").value = "all";
             document.getElementById("categoryCityFilter").value = "";
+            document.getElementById("categoryMinPriceFilter").value = "0";
+            document.getElementById("categoryMinPriceValue").textContent = "₹0";
             document.getElementById("categoryPriceFilter").value = "20000000";
             document.getElementById("categoryPriceValue").textContent = "₹2,00,00,000+";
             document.getElementById("categorySearchInput").value = "";
-            rerender();
+            history.replaceState(null, "", window.location.pathname);
+            openCategoryPage("all");
         });
         document.getElementById("categoryFilterToggle").addEventListener("click", () => {
             const expanded = layout.classList.toggle("is-filters-open");
@@ -1903,16 +2048,13 @@
         const params = new URLSearchParams(window.location.search);
         const city = params.get('location');
         const category = params.get('category');
-        if (category && openCategoryPage(category)) {
-            return;
-        }
+        openCategoryPage(category && categoryDefinitions[normalizeCategory(category)] ? category : 'all', { restoreQuery: true });
         if (city) {
-            document.getElementById('searchInput').value = city;
-            searchByCity(city.split(',')[0]);
-        } else if (category) {
-            const categoryTerm = /venue/i.test(category) ? 'stadium' : category;
-            document.getElementById('searchInput').value = categoryTerm;
-            performSearch();
+            const cityFilter = document.getElementById('categoryCityFilter');
+            const matchingCity = [...cityFilter.options].find((option) => option.value === city.split(',')[0].trim().toLowerCase());
+            if (matchingCity) cityFilter.value = matchingCity.value;
+            else document.getElementById('categorySearchInput').value = city;
+            renderCategoryVendors();
         }
     });
 </script>
